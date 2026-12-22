@@ -1,0 +1,23 @@
+cff-version: 1.2.0
+message: "Please cite this manuscript and identify any accompanying checks used."
+title: "Resampling for second Hamilton cycles in degrees 12, 14 and 16"
+authors:
+  - family-names: Grenfell
+    given-names: Mack
+    orcid: "https://orcid.org/0009-0009-6690-5121"
+version: "1"
+date-released: "2026-12-22"
+abstract: "Partial transversals and exact finite order bounds in three even degrees. In degree 16 the note also proves sufficient load and symmetry tests. The general degree-16 question remains open here. Most research, code and writing were AI-generated, including work by Claude Opus and OpenAI Codex. Verification is partial. No human mathematical verification, peer review or priority is claimed."
+preferred-citation:
+  type: unpublished
+  title: "Resampling for second Hamilton cycles in degrees 12, 14 and 16"
+  authors:
+    - family-names: Grenfell
+      given-names: Mack
+      orcid: "https://orcid.org/0009-0009-6690-5121"
+  version: "1"
+  year: 2026
+  notes: "Manuscript dated 22 December 2026. Contributor Mack Grenfell. Primarily AI-generated. Partial Lean and computational checks. No human verification, peer review or priority claimed."
+
+repository-code: "https://github.com/macklpgr/quartic-forbidden-edges"
+url: "https://github.com/macklpgr/quartic-forbidden-edges/blob/v1/load/main.pdf"

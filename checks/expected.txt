@@ -1,0 +1,58 @@
+Six labels: 16 rows including zero, 256 sums, four-label splices 540
+Digon example: 68 tours, 35 alternatives through 2--3, 0 avoiding all three.
+XYXY example: 2 tours with the indicated matching, both straight at 1 and 2.
+Labelled switch, common tours through 4--5 including the given tour: 9
+Direct two-triangle ban choices n=10..13: 1740
+n 5 complements 1 triple constructions 5 with strict overlap 5
+n 6 complements 4 triple constructions 24 with strict overlap 18
+n 7 complements 30 triple constructions 196 with strict overlap 196
+n 8 complements 248 triple constructions 1848 with strict overlap 1368
+n 9 complements 2316 triple constructions 18936 with strict overlap 18936
+beta 0 terms 110 total 41520 good 5784 bad 35736 bad nonzero 0 planted ones 24
+beta 1 terms 72 total 41520 good 5784 bad 35736 bad nonzero 0 planted ones 24
+Removing the final beta=1 term gives 1616 bad nonzero values.
+selection n 12 k 3 sets / possible / opposite singleton tests 440 428 180
+selection n 13 k 3 sets / possible / opposite singleton tests 572 540 54
+selection n 14 k 4 sets / possible / opposite singleton tests 2002 1848 490
+selection n 15 k 4 sets / possible / opposite singleton tests 2730 2432 130
+Default covers m=0..15 partition all admissible strings. W15 words 86
+local size 14 profiles 2303 roles 33631
+local size 15 profiles 3249 roles 50689
+max normalized mass, role slope, run slope, balanced average / cap 1.3917744935 0.0321556562 0.0326478745 0.8650660862
+W <= 14 squared margin 0.0002427683111
+N=13397, 13398, 13399 miss bounds 1.9998219177 1.9999681567 2.0001143957
+k 15 squared margin 8.918130729e-08
+  size 15 profiles 4802 discounted / raw 0.000501692173 0.000520745967
+  size 14 profiles 3380 discounted / raw 0.002621342679 0.002621342679
+  inclusive even / odd 3986 3921 miss bounds 1.9997450019 1.9995013821
+k 13 squared margin 1.201386098e-07
+  size 13 profiles 2347 discounted / raw 0.004064805224 0.004207088281
+  size 12 profiles 1609 discounted / raw 0.007465896530 0.007465896530
+  inclusive even / odd 492 479 miss bounds 1.9998841704 1.9949552489
+k 11 squared margin 3.742227753e-06
+  size 11 profiles 1084 discounted / raw 0.010803190241 0.010803190241
+  size 10 profiles 719 discounted / raw 0.016398496251 0.016398496251
+  inclusive even / odd 184 179 miss bounds 1.9877870044 1.9953194193
+'Window.planted' depends on axioms: [propext]
+'Window.typeTwo' depends on axioms: [propext, Quot.sound]
+'Window.typeThree' depends on axioms: [propext, Quot.sound]
+'Load.denominators' does not depend on any axioms
+'Load.charge' depends on axioms: [propext, Quot.sound]
+'Load.strictLoad' does not depend on any axioms
+'Load.missCosts' does not depend on any axioms
+'Load.threshold' depends on axioms: [propext, Quot.sound]
+'Load.outside' does not depend on any axioms
+n=5 oriented moves=10,0,0 nodes=1 leaves=0 all witnessed
+n=6 oriented moves=18,0,0 nodes=2 leaves=0 all witnessed
+n=7 oriented moves=28,98,0 nodes=4 leaves=0 all witnessed
+n=8 oriented moves=40,192,0 nodes=12 leaves=0 all witnessed
+n=9 oriented moves=54,330,1494 nodes=27 leaves=0 all witnessed
+n=10 oriented moves=70,520,3100 nodes=104 leaves=0 all witnessed
+n=11 oriented moves=88,770,5720 nodes=315 leaves=0 all witnessed
+n=12 oriented moves=108,1088,9702 nodes=1316 leaves=0 all witnessed
+n=13 oriented moves=130,1482,15444 nodes=5795 leaves=0 all witnessed
+n=14 oriented moves=154,1960,23394 nodes=27890 leaves=1 all witnessed
+n=15 oriented moves=180,2530,34050 nodes=148592 leaves=9 all witnessed
+n=16 oriented moves=208,3200,47960 nodes=895055 leaves=144 all witnessed
+n=17 oriented moves=238,3978,65722 nodes=5994653 leaves=863 all witnessed
+n=18 oriented moves=270,4872,87984 nodes=44415450 leaves=12049 all witnessed

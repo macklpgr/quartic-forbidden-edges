@@ -1,0 +1,371 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,tikz,microtype}
+\usepackage[unicode,colorlinks,bookmarksopen]{hyperref}
+\definecolor{ink}{HTML}{242424}
+\definecolor{head}{HTML}{494949}
+\hypersetup{linkcolor=ink,urlcolor=ink,citecolor=ink,pdfauthor={Mack Grenfell},
+ pdftitle={Forbidden edges and straight vertices in Hamiltonian quartic graphs},pdfsubject={22 December 2026. Primarily AI-generated research and exposition. Partial automated checks.}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{head}\small\itshape Forbidden edges and straight vertices}
+\fancyhead[R]{\color{head}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.7ex plus -1ex minus -.2ex}{1.25ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.2ex plus -.5ex minus -.2ex}{.7ex plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\newtheoremstyle{paper}{7pt}{7pt}{\itshape}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.45em}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\linespread{1.055}
+\newcommand{\disclosure}{\vfill\noindent{\small\textit{Contribution and verification.}
+Mack Grenfell is the contributor. AI systems generated most of the mathematics, code and text. The checks are partial. No human mathematical verification, peer review or priority is claimed.\par}}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\fontsize{23}{27}\selectfont Forbidden edges and straight vertices\\in Hamiltonian quartic graphs\par}
+\vspace{9pt}Mack Grenfell\par
+\vspace{3pt}{\small 22 December 2026}
+\end{center}
+\begin{abstract}
+Fix a Hamilton cycle $C$ in a simple quartic graph. A second cycle can keep more than half the edges of $C$ when the complementary factor of $C$ is a single circuit, or has exactly one odd circuit. A finite search gives this conclusion through order 18 for every complementary factor. We study the weaker requirement of keeping two consecutive edges, give a parity test on three vertices and show how to lift tours through a triangle replacement. For a three-circuit reduction of Sheehan's conjecture we verify a two-triangle case with two forbidden edges.
+\end{abstract}
+
+Call a Hamilton cycle a \emph{tour}, counted by its undirected edge set. Colour the edges of the given tour $C$ red. The other edges form a green $2$-factor $Q$ with $q$ circuits. Number the $n$ vertices from $0$ around $C$, cyclically. Sheehan's question \cite{sheehan} asks for a tour $D\ne C$. We ask how much of $C$ one can keep.
+
+\begin{theorem}\label{main}
+Let $G$ be finite, simple and $4$-regular. A tour $D\ne C$ with $|D\setminus C|\le\lceil n/2\rceil-1$ exists in each of the following cases.
+\begin{enumerate}
+\item Exactly one circuit of $Q$ is odd.
+\item Every circuit of $Q$ is even and a red edge joins two vertices at odd distance on the same green circuit.
+\item $n\le18$ \textup{(computer-assisted, Proposition~\ref{small})}.
+\end{enumerate}
+In particular the bound holds for $q=1$ at every order.
+\end{theorem}
+
+Here a cycle in a set operation denotes its edge set. A tour with fewer than $n/2$ green edges has more than $n/2$ red edges, too many for a matching. It therefore goes \emph{straight} at some vertex, using both incident red edges. In the example of \cite{quartic}, relabelled with green triangles $(0,3,6),(1,4,7),(2,5,8)$ the tour
+\[
+ (0,1,2,3,6,5,4,7,8)
+\]
+uses two green edges and goes straight at $0,1,2,5,8$.
+
+Section 7 of the earlier quartic manuscript \cite{quartic} gives the sparse reduction below and the straight-vertex cases for $q\le3$. We give a self-contained treatment, including a separate proof for consecutive marks. Sections~\ref{lift} and~\ref{triangles} treat the lift and the two forbidden edges. The general straight-vertex question and Sheehan's conjecture remain open here.
+\disclosure
+\newpage
+\section{Reducing the number of circuits}\label{merge}
+Allow loopless quartic multigraphs with distinct edge labels. A green digon consists of two parallel green edges. Even in a graph without digons a green edge may be parallel to a red one. For a red edge $e$ from circuit $R$ to circuit $S\ne R$, ask for a tour $D\ne C$ containing $e$ and avoiding a set $B$ of green edges.
+
+\begin{proposition}[Sparse forbidden edges]\label{reduce}
+The following assertion would imply Sheehan's conjecture for all simple quartic graphs. Suppose the green circuits are $R,S,Z$, each of length at least three. For every red edge $e$ joining $R$ to $S$ and every nonempty $B\subseteq E(Z)$ with at least two intervening edges between successive forbidden edges around $Z$, the requested tour exists. The spacing condition is vacuous for one edge.
+\end{proposition}
+\begin{proof}
+For $q\le2$ use Corollary~\ref{straight}, proved below. Otherwise choose a red crossing $e$, which exists by connectedness of $C$. Cut one green edge in each of the $q-2$ other circuits. Join the resulting paths in any cyclic order with new labelled green links. When there is only one path, restore its original edge. Forbid precisely these $q-2$ links. Each path has at least two edges. The graph after deleting the forbidden edges is literally the original graph minus the cuts, so the admissible tours on the two sides coincide.
+\end{proof}
+
+\begin{center}
+\begin{tikzpicture}[x=1cm,y=1cm,font=\small]
+\foreach \x in {0,6.55}{
+ \draw[line width=1.3pt] (\x,0)--++(3.4,0) (\x,1.04)--++(3.4,0);
+ \foreach \y in {0,1.04} \foreach \a in {0,1.7,3.4} \fill (\x+\a,\y) circle (1.95pt);
+ \node[above left,inner sep=1.5pt] at (\x,1.04){$a$};\node[above right,inner sep=1.5pt] at (\x+3.4,1.04){$a'$};
+ \node[below left,inner sep=1.5pt] at (\x,0){$b$};\node[below right,inner sep=1.5pt] at (\x+3.4,0){$b'$};
+}
+\draw[densely dashed,line width=.75pt] (0,1.04) .. controls (1,1.74) and (2.4,1.74) .. (3.4,1.04)
+ (0,0) .. controls (1,-.7) and (2.4,-.7) .. (3.4,0)
+ (6.55,0)--(6.55,1.04) (9.95,0)--(9.95,1.04);
+\node at (4.96,.52){$\longleftrightarrow$};
+\node at (1.7,.52){Two circuits};\node at (8.25,.52){One circuit};
+\end{tikzpicture}
+
+{\small Deleting the dashed edges leaves the same two paths. The red tour is unchanged.}
+\end{center}
+
+\noindent\textit{Two bans.}
+For labelled multigraphs, allowing digons, the four-circuit assertion with one edge forbidden in each of the two untouched circuits is equivalent to the three-circuit assertion with two vertex-disjoint edges forbidden in $Z$. Merging gives one direction. Conversely cutting the two forbidden edges of $Z$ leaves paths with at least two vertices each. Close them separately and forbid the closures. A one-edge path becomes a digon. A forbidden parallel copy of a red edge cannot be used for a free exchange.
+
+\smallskip
+\noindent\textit{Three bans.}
+A different sufficient test at $q=4$ keeps $R$ and joins the paths from $S$ and the other two circuits into one. It would suffice at $q=2$ to retain a red crossing while avoiding three vertex-disjoint edges of the joined circuit, \emph{excluding digons in either circuit}. The construction from a simple graph satisfies that exclusion. Without it, take $n=10$, green circuits
+\[
+ (0,2,6,9,5,7,1,4),\quad (3,8),\qquad e=23,\quad B=\{69,57,40\}.
+\]
+Direct enumeration gives 68 labelled tours. All 35 alternatives through $e$ use a forbidden edge. Here $ij$ denotes the edge between single-digit vertices.
+\newpage
+\section{Leaving a gap untouched}\label{gap}
+This section works for any finite simple graph with tour $C$. The argument uses Thomason's path rotations \cite{thomason} and the independent-set method of Thomassen \cite{thomassen}. Let $S$ be nonempty and independent on $C$. The components of $C-S$ are its \emph{gaps}. Choose a set $F$ of green edges, each within one gap or from a gap to $S$. In $H=C\cup F$ call a gap admissible if either
+\begin{itemize}
+\item it contains no internal edge of $F$ and both ends have odd degree in $H$, or
+\item every vertex of the gap has odd degree in $H$.
+\end{itemize}
+A one-vertex gap has the same vertex at both ends.
+
+\begin{lemma}[Gap parity]\label{rotation}
+Fix $x\in S$ and a red neighbour $y$. If all gaps are admissible, the number of tours in $H$ through $xy$ is even. For $|S|\ge2$ the gap containing $y$ may be exempted. In this case $G$ has a second tour straight at every vertex of the exempt gap.
+\end{lemma}
+\begin{proof}
+Consider spanning paths in $H$ starting with $x,y$. After deleting $S$ from such a path, each maximal remaining piece lies in one gap. Each piece has a distinct predecessor in $S$, so there are at most $|S|$ pieces. Each of the $|S|$ gaps needs one. Thus each gets exactly one and the tip $t$ of the path lies outside $S$, since otherwise the last member of $S$ would precede no piece.
+
+The gap of $y$ comes first. If exempted, it cannot come last. In the last gap either every vertex has odd degree or the piece follows a path graph from end to end and its ends have odd degree. Hence $\deg_H(t)$ is odd.
+
+For each edge $tw$ except the final path edge and a possible $tx$, reverse the suffix after $w$. This preserves the initial edge, and the reverse move has the same pivot. Distinct pivots give distinct new tips. In the resulting graph of paths the degree is
+\[
+ \deg_H(t)-1-\mathbf 1_{\{tx\in H\}} .
+\]
+Odd degrees occur exactly at paths closing to tours through $xy$. Closing is bijective, so the handshake lemma gives even parity. The given tour is counted.
+
+For the last assertion first delete all edges of $F$ incident with the exempt gap. No other gap loses an incidence. Apply the parity statement again. Every vertex in the exempt gap now has degree two, forcing both its red edges.
+\end{proof}
+
+\begin{corollary}\label{oneodd}
+In a simple quartic graph, if exactly one green circuit is odd, then for any vertex $x$ on it there is a second tour straight at $x$ with at most $(n-1)/2$ green edges.
+\end{corollary}
+\begin{proof}
+Take $S=\{x\}$. The odd circuit minus $x$ is a path of even order. Match its vertices in pairs along the path and take alternate edges on every other circuit. The resulting $F$ makes the sole gap admissible and leaves $x$ of degree two.
+\end{proof}
+\newpage
+\section{Three consecutive vertices}\label{triple}
+Return to simple quartic graphs. Put $W=\{x-1,x,x+1\}$. On each green circuit meeting $W$, call the lists of vertices strictly between successive visits to $W$ its \emph{arcs}. A single visit gives one arc and consecutive visits can give empty arcs. Write $o$ for the number of arcs of odd order.
+
+\begin{lemma}\label{odd}
+Suppose every green circuit missing $W$ is even. If the circuit of $x$ meets $W$ only at $x$, suppose also that it is odd. Then some tour $D\ne C$ is straight at $x$ and satisfies
+\[
+ |D\setminus C|\le (n-3+o)/2 .
+\]
+In particular $o\le2$ suffices for strict half-overlap, $|D\cap C|>n/2$.
+\end{lemma}
+\begin{proof}
+Take $S=\{x-1,x+1\}$, exempting $\{x\}$. Match each untouched circuit and each even arc internally. Each odd arc has a bounding vertex in $S$. Otherwise both bounds would be $x$, leaving an even arc by hypothesis. Join one end of the odd arc to its bound in $S$ and match the rest internally. Vertices of $S$ can be used twice. Every vertex outside $W$ now has one selected green edge. The number of edges is $(n-3+o)/2$, since exactly $o$ go to $S$. Apply Lemma~\ref{rotation}.
+\end{proof}
+
+\noindent\textit{Proof of Theorem~\ref{main} for the first two cases and one circuit.}
+For $q=1$ and odd $n$ use Corollary~\ref{oneodd}. For even $n$, alternating colours around the green circuit give two parity classes. Choose a red edge $(x-1)x$ joining different classes. The three distances between visits to $W$ sum to $n$ and cannot all be even. Exactly two are odd, hence $o=1$. This gives the desired bound. More generally the same proof works if all circuits are even and $x-1,x$ are at odd distance on the same green circuit. If $x+1$ is elsewhere, the first circuit leaves two even arcs and the other one leaves one odd arc.
+
+\subsection{A short certificate on four vertices}
+Write the green circuit names in the order of $C$. A run is a maximal cyclic block of equal names. If all circuits are even and four consecutive entries read $X Y X Y$ with $X\ne Y$, take the two outside vertices as $S$ and exempt the middle two. Both arcs left in $X$ have the first vertex as a bound, and both arcs left in $Y$ have the last vertex as a bound. The same matching rule works. Thus even with singleton runs a certificate can use just four consecutive vertices.
+
+For example, take green circuits
+\[
+ (4,10,12,8),\ (9,7,0,2),\ (14,11,3,16,6,1),\ (5,17,15,13).
+\]
+At positions $0,1,2,3$ the two circuit names alternate. A witness keeping the whole three-edge path is
+\[
+ 0,1,2,3,4,10,9,7,8,12,11,14,13,15,16,6,5,17,0 .
+\]
+\newpage
+\section{A binary parity identity}\label{binary}
+We recall the transition argument of \cite{quartic}, giving details to specify the parity used in both finite tests. Work over $\mathbb F_2$ in a connected loopless labelled quartic graph. A partition $P$ is an unordered pair of complementary spanning $2$-factors. At each vertex, pairing half-edges of the same factor gives one of three pairings $p_i$. Identify these with the nonzero elements of a binary plane.
+
+\begin{lemma}[Transition parity]\label{parity}
+Mark $r$ distinct vertices, $2r<n$. At each mark fix a linear map on its plane and apply it to $p_i$. Give $P$ value zero if any output is zero, and otherwise value one exactly when the resulting pairings trace a single closed trail using all edges. The sum of the values over all $P$ is zero in $\mathbb F_2$.
+\end{lemma}
+\begin{proof}
+Realise the local plane as the even subsets of the four half-edges modulo complementation. The dot product induces the alternating form $\langle\ ,\ \rangle$ with value one on distinct nonzero vectors. Map the binary cycle space to the sum of the planes by restriction. Its dimension before mapping is $2n-n+1$. Only the empty and full edge sets map to zero, by connectedness. The image $L$ is therefore $n$-dimensional and equals its orthogonal complement, since common edges count twice. Vectors of $L$ with no zero component correspond bijectively to partitions.
+
+Write $A$ for a basis matrix of $L$, with columns $A^{(j)}$. The polynomial
+\[
+ F(y)=\det [\langle y_i,A_i^{(j)}\rangle]_{i,j=1}^n
+\]
+is multilinear in the slots. With all $y_i\ne0$, its matrix kernel represents edge sets constant on each pair, hence unions of the resulting trails modulo the full edge set. Thus $F$ is the stated indicator.
+
+Invertible maps span all binary plane maps. Indeed adding the identity to a shear gives an off-diagonal matrix unit, and row exchanges give diagonal units. By multilinearity assume the maps invertible. They preserve the form. Let $B$ be $A$ after applying them at the marks. The sum of $F(Bz)$ over all binary $z$ extracts the coefficient of $z_1\cdots z_n$, by degree and parity. Vectors with a zero slot contribute nothing. Writing $J$ for the simultaneous swaps of the two coordinate rows per plane, the coefficient is
+\[
+ \sum_I \det(B_I)\det(A_{JI})
+\]
+over choices of one row per plane, by determinant expansion in characteristic two.
+
+For $Z=A,B$ and every $n$-set $I$, $\det Z_I=\det Z_{J(I^c)}$. Singularity on the left gives a nonzero column-space vector supported on $I^c$. On the right a row dependence gives such a vector in the symplectic orthogonal space, which is the same space. This proves equality over the binary field. Thus the extra terms on extending the sum to all $n$-sets cancel in pairs under $I\mapsto J(I^c)$. Cauchy--Binet gives $\det(B^\top JA)$. A nonzero vector of $L$ vanishing on the marks exists by $n>2r$ and lies in both column spaces. Hence the determinant is zero.
+\end{proof}
+\newpage
+\section{A tour through a three-vertex window}\label{rainbow}
+Return to a simple quartic graph $G$ with tour $C$. Suppose $q=3$ and $x,y,z$ are consecutive vertices of $C$ on three different green circuits. The following calculation proves the consecutive case of \cite[Theorem 1]{quartic} directly. At each vertex number slots $0,1,2,3$ in the order red in, red out, then the two green ends in either fixed order. Pairing $p=1,2,3$ sends slot $s$ to the bitwise exclusive or $s\mathbin{\mathrm{xor}}p$. The two binary digits of $p$, low digit first, are its plane coordinates.
+
+A term with ordered marks $v_0,\ldots,v_{r-1}$ and code $t$ uses bits $2j,2j+1$ of $t$, starting at bit zero. Call them $a_j,b_j$. At $v_j$ output pairing $1+a_j$ if coordinate $b_j$ of $p_{v_j}$ is one, and zero otherwise. This is a linear map. Sum the indicators of Lemma~\ref{parity} for marks $(x,y,z)$ and codes
+\[
+ 1,2,3,16,17,18,21,22,23,32,33,34,37,38,39,48,51,53,54,55 .
+\]
+For instance $t=21=1+4+16$ reads the low coordinate at each mark and, on success, sends all three outputs to pairing $2$. A code need not act by an invertible map.
+
+Here $n\ge9$. A circuit of $P$ missing all three marks survives every nonzero term and prevents a single trail. Otherwise follow the unchanged pairings between the marks, replacing each resulting path by a link. Use global slot numbers $0$--$3$, $4$--$7$, $8$--$11$ respectively. Links $1$--$4$ and $5$--$8$ are fixed.
+
+\begin{lemma}\label{window}
+There is a second tour straight at $y$.
+\end{lemma}
+\begin{proof}
+The planted partition $\{C,Q\}$ has types $(1,1,1)$ and remaining links
+\[
+ (0,9),\ (2,3),\ (6,7),\ (10,11).
+\]
+The surviving selectors have codes $1,16,17,21$. Only $21$ joins the three green circuits to the red tour, so the sum is one. When $p_y=2$ every selector at $y$ vanishes. When $p_y=3$, put $i=1\mathbin{\mathrm{xor}}p_x$, $j=8\mathbin{\mathrm{xor}}p_z$. The free slots split by factor into
+\[
+ \{i,7\}\cup(\{9,10,11\}\setminus\{j\}),\quad
+ \{j,6\}\cup(\{0,2,3\}\setminus\{i\}).
+\]
+For each of the nine pairs $(p_x,p_z)$ there are three matchings of each four-set. The sum is zero in all $81$ cases. For reproducibility, discard codes with a zero selector. For each remaining code start at slot $1$, follow a link, then the output pairing, and repeat. Count a code precisely if the first return takes six steps. The file \texttt{Window.lean} checks this calculation, including the planted value.
+
+By Lemma~\ref{parity} some other partition contributes. It must have $p_y=1$. The circuit through $xy,yz$ meets all three marks, so any other circuit of its factor would miss all marks. Thus this circuit is a tour. Only the planted partition contains $C$ as a factor.
+\end{proof}
+\newpage
+\section{Consequences and the remaining words}\label{words}
+\begin{corollary}\label{straight}
+In a simple quartic graph, a second tour straight somewhere exists for $q\le2$. For $q=3$ it exists unless no three consecutive vertices meet all circuits and either all circuits are odd or exactly two are odd with no red edge between them.
+\end{corollary}
+\begin{proof}
+Use Section~\ref{triple} for $q=1$. Exactly one odd circuit is covered by Corollary~\ref{oneodd}. When exactly two circuits are odd and joined by a red edge, centre the triple at its end on one odd circuit. Both odd circuits are met and Lemma~\ref{odd} applies. For $q=2$ the two circuits must be joined.
+
+Suppose now all circuits are even. Two consecutive entries with the same name give Lemma~\ref{odd} by centring at one of them. Otherwise all runs are singletons. With two names there is an alternating four-vertex window, covered in Section~\ref{triple}. With three names some consecutive triple meets all three, since equal first and third entries in every triple would give period two. Lemma~\ref{window} applies. This last lemma also deals with any such triple in the remaining parity classes.
+\end{proof}
+
+\subsection{Why the position of a ban matters}
+A cyclic word on three names has a run with two different neighbouring names. Otherwise its sequence of run names has period two. After Lemma~\ref{window} the relevant pattern is $A B^k Z$ with $k\ge2$. Suppress the first $B$ vertex $x$, joining its red neighbours by a new red edge $e$ and its green neighbours by a new green edge $f$. The $B$ circuit had at least four vertices, since a green triangle cannot contain consecutive red vertices in a simple graph. Thus the three circuits still have length at least three. Label the new edges even if parallel to old ones.
+
+A tour straight at $x$ corresponds bijectively to a tour through $e$ avoiding $f$, by expanding or suppressing $x$. The given tours correspond too. This would reduce the residual straight-vertex question to a retention assertion with the ban \emph{on a circuit met by} $e$. In Proposition~\ref{reduce} all bans lie on the untouched circuit. Neither implication between the two proposed tests is used.
+
+\subsection{Rigidity without a straight vertex}
+Say $(G,C)$ is \emph{interval-unique} if on every proper consecutive interval the red path is the only spanning path between its ends. A different path closes along the exterior red arc to a tour straight outside. Conversely deleting a straight vertex from a second tour violates interval uniqueness. Equivalently every other tour meets $C$ in a matching.
+
+If all circuits are even, interval uniqueness forces $q\ge4$, only singleton runs and no $XYXY$ with distinct names. Let $N_1,N_2$ be the alternate red matchings. For each of the $2^q$ green perfect matchings $M$, any other tour of $C\cup M$ must use $M$ everywhere and hence equals $M\cup N_i$ for some $i$. Each occurs, by Lemma~\ref{rotation} with $F=M$ and $S$ a single endpoint of a chosen edge of $N_i$. Thus each cubic graph $C\cup M$ has exactly three tours.
+
+In a decomposition into two tours neither can be $C$, since $q\ge3$. The two red matchings must cover $C$. Both are perfect, forcing both green parts perfect as well. Hence there is no decomposition if any circuit is odd. Otherwise the decompositions are precisely $\{M\cup N_1,(Q\setminus M)\cup N_2\}$ by the preceding paragraph.
+\newpage
+\section{What lifts through a triangle}\label{lift}
+For a proper vertex set $W$ call the cut edges its labels. A tour uses some even set of them. Its exterior paths pair the active labels by a matching $U$, its interior paths by $P$. The paths cover their respective sides and include one-vertex paths. Gluing gives one tour exactly when $K(P,U)=1$, where $K$ indicates a single cycle in the union of the matchings, counting a doubled pair as a $2$-cycle.
+
+We use same-cycle decomposition parity \cite{thomason,cohen}. In a loopless labelled quartic multigraph on at least three vertices, evenly many decompositions into two tours put two specified distinct edges together. Indeed one mark in Lemma~\ref{parity} cycling the three pairings counts all decompositions. It joins two circuits and cannot join more. A mark with map $p\mapsto d\langle d,p\rangle$, where $d$ pairs two incident edges, counts decompositions separating them. Sum these comparisons along an edge chain between the specified edges to count separation, then add the total. Disconnected graphs contribute nothing.
+
+Consequently under interval uniqueness every green circuit has at least three runs. Otherwise replace the one or two exterior red paths by links on that circuit. The closure on at least three vertices has the given decomposition. Parity supplies another with the links together (use total parity for one link). Expanding them gives a changed tour straight outside.
+
+\begin{proposition}[Exterior lift]\label{six}
+Suppose $(G,C)$ is interval-unique and $|W|\ge4$. In each of the following cases $W$ can be replaced by a triangle carrying its six labels in pairs. There is a tour $C'$ with the red exterior. Every other tour lifts to a tour different from $C$ with its exterior unchanged, including all active labels.
+\begin{enumerate}
+\item $W$ is one green circuit in three red runs.
+\item $W$ is a proper segment of a green circuit in two red runs.
+\item $W$ is a proper red interval and $Q[W]$ has exactly two components, both paths.
+\end{enumerate}
+\end{proposition}
+
+\noindent The new graph is allowed to be a labelled multigraph. Straightness outside the triangle lifts, since the red incidences there are unchanged. The proof gives no guarantee for a tour straight only on the triangle.
+
+\subsection{The six-label calculation}
+Close $G[W]$ with three links pairing the labels by $M$. Write $f(M)$ for the parity of decompositions with all three links together. For each link the parity of splits isolating it from the other two also equals $f(M)$, by same-cycle parity on the other two. A loop gives zero for both counts.
+
+Removing the links shows that $f$ is a binary sum of rows $K(P,\cdot)$, one per spanning interior path system using all labels whose complementary interior edges form a tour of $W$. This works even for a loop closure. Labels at a common vertex are then paired together in every such system, giving a doubled pair.
+\newpage
+\subsection{Proof of the exterior lift}
+On six points $K(P,M)=1$ exactly for disjoint matchings, so it equals $1+|P\cap M|$ modulo two. The sum of two distinct rows is another row. If the matchings share a pair, use that pair and the third pairing of the remaining four points. Every test matching has an odd total intersection with the three matchings, counting multiplicities. Indeed the total is five if it uses the common pair and one otherwise. If the matchings are disjoint, use the opposite pairs on their six-cycle. The three matchings partition a $K_{3,3}$, and a perfect matching crosses its bipartition an odd number of times. Thus $f$ is zero or a single row.
+
+In the three cases of Proposition~\ref{six} there are respectively six, four or two red labels, and zero, two or four green labels. Pair the red labels by the exterior of $C$. Pair the green labels to complete the green edges inside $W$ to one tour of $W$. In the third case join the two paths to each other. With these links there is exactly one decomposition putting red and green links on their prescribed sides. Indeed the factor containing the red links expands to a tour with the entire red exterior. It is straight outside $W$, hence is $C$ by interval uniqueness. This forces the other factor. In particular $f$ is one at this closure, by the split parity, so $f=K(T,\cdot)$ for a matching $T$.
+
+Put each pair of $T$ at one vertex of a triangle. The original exterior has exactly one completion on it. With six active labels this follows from $K=1$. With four, the two inactive labels are at different vertices since their link cannot be a pair of $T$. Use the edge joining those vertices. Splicing the inactive link has exactly this effect on the pairing. With two, their link likewise cannot be a pair of $T$, and the spanning path is unique.
+
+For any tour on the replacement graph let $U$ pair its active labels from outside. An interior completion exists in $W$ in every case.
+\begin{itemize}
+\item With six labels, $K(T,U)=1$ exhibits it through the decomposition count $f(U)$.
+\item With four, the inactive pair $ab$ crosses two pairs of $T$. Following the triangle edge is equivalent to splicing $ab$ into $T$, so $f(U\cup\{ab\})=1$. Use the split isolating $ab$, and take the factor through $U$.
+\item With two active labels $a,b$ at different vertices, complete their link to a matching disjoint from $T$. Pair their respective partners with the two ends of the remaining pair. Again use the split, this time taking the factor through $ab$.
+\end{itemize}
+Deleting the active links in each chosen factor and inserting the exterior paths lifts the tour. Only $C'$ has the original exterior, so any other tour changes $C$.\hfill$\square$
+
+\smallskip
+\noindent This extends the three-run argument in \cite{quartic} to the two path arrangements for the purpose of lifting. It does not license induction on interval uniqueness. In particular the third arrangement may create parallel green edges.
+\newpage
+\section{Two triangles and two forbidden edges}\label{triangles}
+The theorem fixes the positions of the two triangles. The third circuit may have arbitrary order on the remaining vertices.
+
+\begin{theorem}[Computer-assisted]\label{triangle}
+Let $C=(0,1,\dots,n-1)$ in a loopless labelled quartic multigraph of order $n\ge10$. Suppose the green circuits are $(0,2,4)$, $(5,7,9)$ and a circuit $Z$ on the remaining vertices. For any green edges $f$ at $1$ and $g$ at $8$ there is a tour different from $C$ through $45$ avoiding $f,g$.
+\end{theorem}
+\begin{center}
+\begin{tikzpicture}[x=1.25cm,y=1cm, font=\small]
+\draw[line width=.6pt] (-.45,0)--(9.45,0);
+\draw[line width=2.2pt] (4,0)--(5,0);
+\foreach \x in {0,5}{
+ \draw[line width=.87pt] (\x,0) to[bend left=42] (\x+2,0) to[bend left=42] (\x+4,0);
+ \draw[line width=.87pt] (\x,0) to[bend left=36] (\x+4,0);
+}
+\foreach \x in {1,3,6,8}{
+ \draw[densely dashed] (\x-.28,-.85)--(\x,0)--(\x+.28,-.85);
+}
+\foreach \x in {0,...,9}{\node[draw,circle,inner sep=1.6pt,fill=white] at (\x,0){$\x$};}
+\node at (4.5,-.34){$e$};\node at (1,-1.1){$f$ at $1$};\node at (8,-1.1){$g$ at $8$};
+\end{tikzpicture}
+
+{\small The heavy edge is retained. The eight dashed ends belong to $Z$.}
+\end{center}
+\begin{proof}
+Orient the triangles as listed and $Z$ so that $f$ enters $1$. Let $\beta=1$ if $g$ enters $8$, and $0$ otherwise. Green slots $2,3$ are outgoing and incoming respectively. At $3,6$ their order can be arbitrary. Use the code convention of Section~\ref{rainbow} and the lists \texttt{beta0.txt}, \texttt{beta1.txt}. Each line gives four distinct marks and a code. All marks lie in $X=\{0,\ldots,9\}$ and $8<n$, so the sum over partitions vanishes.
+
+A circuit entirely outside $X$ forces every term to vanish. Otherwise compress paths outside $X$ in each factor. Keep the nine consecutive red edges from $0$ through $9$ and the six triangle edges. Pair the remaining ten slots, including the red ends at $0,9$, into links of like factor. Direct edges also count as links, including $9$--$0$ when $n=10$. Compression preserves the number of trails after any marked changes. Before changes a factor is a tour precisely if it traces one circuit on $X$.
+
+Fix the factor of $45$ as black. Enumerate all $9!!=945$ pairings, then all colourings giving two black incidences per vertex. Call a configuration good if black traces one circuit and the slots of $f,g$ are white. For the planted test pair the red ends, keep the original colours and require a single $Z$ through $1,3,6,8$ entering $8$ at slot $3$ when followed from slot $2$ at $1$.
+\begin{center}\small
+\begin{tabular}{crrrrrr}\toprule
+$\beta$ & Terms & Total & Good & Bad & Bad with value 1 & Planted with value 1\\\midrule
+0 &110&41,520&5,784&35,736&0&24 of 24\\
+1 &72&41,520&5,784&35,736&0&24 of 24\\\bottomrule
+\end{tabular}
+\end{center}
+The table is computed by \texttt{triangles.py}. The enumeration is allowed to include pairings that no graph realises. Both forbidden incidences are checked even if they belong to one edge. Every actual partition without a missed circuit appears after compression. The planted partition contributes one, so another good partition contributes. Its black tour differs from $C$.
+\end{proof}
+\newpage
+\section{Strict half-overlap through order 18}\label{finite}
+Goedgebeur, Meersman and Zamfirescu \cite[Observation 3.9]{gmz} report a check of the existence of a second tour through order 21. Here the prescribed tour and the number of its edges retained are part of the test.
+
+\begin{proposition}[Computer-assisted]\label{small}
+For every simple quartic graph of order $n\le18$ and every tour $C$, some other tour has more than $n/2$ edges in common with $C$.
+\end{proposition}
+\begin{proof}
+Fix $C$ in cyclic order. Its possible green complements are exactly the simple graphs of degree two on the chords. The program \texttt{overlap.cpp} first enumerates spanning cycles of the complete graph from vertex zero using between two and $\min(4,\lfloor(n-1)/2\rfloor)$ chords. It tries every unused vertex as a successor within budget and charges the closing edge too. Each chord set found suffices in any completion containing it. A second test guesses the last red cut, propagates the other cuts by degree two at each vertex, and checks connectivity for every recorded witness.
+
+Given a witness set and one of its chords, store the chord as forbidden once the others have been selected. Number chords starting at zero. A sorted key $i_1<\cdots<i_s$, $s\le3$, has index $\sum_j\binom{i_j}{j}$ in its own table. The program verifies consecutive indices in order of last element, breaking ties recursively.
+
+To cover the dihedral symmetry, minimise the sorted pair $(d,t)$ of offsets of the two green neighbours over all origins and directions. Then $2\le d<t\le n-d$, by reversing direction. Start with the two chords from $0$ to $d,t$. Exclude any shorter chord and, whenever a chord has directed offset $d$, exclude smaller second offsets than $t$ in those coordinates. These restrictions preserve a representative of every orbit.
+
+At a vertex of deficient green degree, try each candidate as its least remaining neighbour, excluding earlier choices in later branches. Reject a deficiency exceeding the number of available neighbours. After adding an edge, update the forbidden chords using all keys containing that edge. Thus a graph without a listed witness must reach a full leaf. At a leaf a separate path search finds a spanning cycle, checks its vertices and edges against the chosen chords and verifies the strict bound.
+\begin{center}\small
+\begin{tabular}{rrrrr}\toprule
+Order & Oriented four-chord cycles & Search nodes & Full leaves & Unwitnessed\\\midrule
+14&23,394&27,890&1&0\\
+15&34,050&148,592&9&0\\
+16&47,960&895,055&144&0\\
+17&65,722&5,994,653&863&0\\
+18&87,984&44,415,450&12,049&0\\\bottomrule
+\end{tabular}
+\end{center}
+There were no full leaves for $5\le n\le13$, and simplicity forces $n\ge5$. Ties in the offset rule can give several representatives, so these are search counts. This establishes the finite part of Theorem~\ref{main}.
+\end{proof}
+
+The finite conclusion concerns all $q$. Neither the four-chord pruning rule nor the finite search provides an order-independent bound on the number of changes.
+\newpage
+\section{Scope and verification}\label{scope}
+For one forbidden edge in the third circuit, the two-edge theorem of \cite{quartic} applies since $n>6$. For a four-circuit star one can take $e$ from the centre to a leaf and merge the two other leaves. This requires the two-ban assertion of Section~\ref{merge} with a potentially long centre. Theorem~\ref{triangle} puts triangles at both ends of $e$ and prescribes where the bans occur. It leaves that star case open. The residual words of Corollary~\ref{straight} and larger values of $q$ also remain open for straightness at unrestricted order.
+
+The rotation proof connects with the separate note \cite{loads}. In any simple graph, a red-independent set $S$ of at least two vertices that dominates the green graph gives a straight tour. Give each nonexempt gap end a single green edge to $S$ and use Lemma~\ref{rotation}. For instance the transversal theorem of Liu, Liu and Ning \cite[Theorem 1.4]{lln} supplies such a set in regular degree $r\ge18$. The closed green neighbourhoods have size $r-1$ and each vertex belongs to at most $r-1$ distinct neighbourhoods. No singleton can dominate its own red neighbours.
+
+\subsection{Evidence and attribution}
+The binary calculation for Lemma~\ref{window} is checked in Lean 4.24.0 with Std. The identification with graph partitions, Lemma~\ref{parity} and the unbounded arguments are written proofs. Theorems and propositions labelled computer-assisted rely on the supplied Python or C++ code. The tests include all simple complements on a fixed tour of orders five through nine, all 540 four-label splices and 1,740 direct choices of bans for the two triangles through order 13. Deleting the final term in the $\beta=1$ list makes 1,616 bad configurations contribute.
+
+Mack Grenfell is the named contributor. Earlier AI research, including Claude Opus work, supplied the reductions, gap arguments, half-overlap constructions, six-label analysis and triangle certificates. OpenAI Codex prepared this manuscript, rederived the window test and wrote the accompanying verification programs, including a search independent of the earlier straight-vertex computation. The earlier quartic manuscript supplies the transition method. The finite checks do not constitute full formal verification.
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{cohen} G.~Cohen, A new algebraic technique for polynomial-time computing the number modulo 2 of Hamiltonian decompositions and similar partitions of a graph's edge set, \href{https://arxiv.org/abs/1005.2281}{arXiv:1005.2281}.
+\bibitem{gmz} J.~Goedgebeur, B.~Meersman and C.~T.~Zamfirescu, Graphs with few Hamiltonian cycles, \href{https://arxiv.org/abs/1812.05650v2}{arXiv:1812.05650v2} (2019).
+\bibitem{quartic} M.~Grenfell, Second Hamilton cycles from complementary circuits in quartic graphs, version 2 manuscript, 22 December 2026. \href{https://hexagonmath.org/abs/2612.05620v1}{Earlier version, Hexagon 2612.05620v1}.
+\bibitem{loads} M.~Grenfell, Resampling for second Hamilton cycles in degrees 12, 14 and 16, accompanying note, 22 December 2026.
+\bibitem{lln} H.~Liu, X.~Liu and B.~Ning, Every $r$-regular Hamiltonian graph with $r\ge17$ contains a second Hamilton cycle, \href{https://arxiv.org/abs/2611.06985v1}{arXiv:2611.06985v1} (2026).
+\bibitem{sheehan} J.~Sheehan, The multiplicity of Hamiltonian circuits in a graph, in \emph{Recent Advances in Graph Theory}, Academia, Prague, 1975, 477--480.
+\bibitem{thomason} A.~G.~Thomason, Hamiltonian cycles and uniquely edge colourable graphs, \emph{Ann. Discrete Math.} \textbf{3} (1978), 259--268.
+\bibitem{thomassen} C.~Thomassen, Independent dominating sets and a second Hamiltonian cycle in regular graphs, \emph{J. Combin. Theory Ser. B} \textbf{72} (1998), 104--109.
+\end{thebibliography}
+\end{document}

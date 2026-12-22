@@ -1,0 +1,346 @@
+\documentclass[11pt,a4paper]{article}
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\usepackage[margin=30mm,top=27mm,bottom=28mm,headheight=15pt,headsep=6mm]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[sc]{mathpazo}
+\usepackage{amsmath,amssymb,amsthm,booktabs,fancyhdr,xcolor,tikz,microtype}
+\usepackage[unicode,colorlinks,bookmarksopen]{hyperref}
+\definecolor{ink}{HTML}{242424}
+\definecolor{head}{HTML}{494949}
+\hypersetup{linkcolor=ink,urlcolor=ink,citecolor=ink,pdfauthor={Mack Grenfell},
+ pdftitle={Resampling for second Hamilton cycles in degrees 12, 14 and 16},pdfsubject={22 December 2026. Primarily AI-generated research and exposition. Partial automated checks.}}
+\pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\color{head}\small\itshape Resampling for second Hamilton cycles}
+\fancyhead[R]{\color{head}\small\thepage}
+\fancypagestyle{first}{\fancyhf{}\fancyfoot[C]{\small\thepage}}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{0pt}{-2.7ex plus -1ex minus -.2ex}{1.25ex plus .2ex}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{0pt}{-2.2ex plus -.5ex minus -.2ex}{.7ex plus .2ex}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\newtheoremstyle{paper}{7pt}{7pt}{\itshape}{}{\color{ink}\bfseries}{.}{.5em}{}
+\theoremstyle{paper}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\setlength{\parindent}{1.25em}
+\setlength{\emergencystretch}{1.45em}
+\widowpenalty=9000\clubpenalty=9000\raggedbottom
+\linespread{1.055}
+\newcommand{\disclosure}{\vfill\noindent{\small\textit{Contribution and verification.}
+Mack Grenfell is the contributor. AI systems generated most of the mathematics, code and text. The checks are partial. No human mathematical verification, peer review or priority is claimed.\par}}
+\begin{document}
+\thispagestyle{first}
+\begin{center}
+{\fontsize{23}{27}\selectfont Resampling for second Hamilton cycles\\in degrees 12, 14 and 16\par}
+\vspace{9pt}Mack Grenfell\par
+\vspace{3pt}{\small 22 December 2026}
+\end{center}
+\begin{abstract}
+For a specified Hamilton cycle in a simple regular graph we seek another with a different edge set. We use a partial transversal of the closed neighbourhoods off the cycle. One missed neighbourhood is harmless, so it suffices to make the expected number of misses less than two. We give finite order bounds in degrees 12, 14 and 16 and sufficient local conditions in degree 16 without an upper bound on the order.
+\end{abstract}
+
+Fix a tour $C$, meaning an undirected Hamilton cycle, in a finite simple $r$-regular graph $G$ of order $n$. Colour $C$ red and the remaining edges green. Write $k=r-1$ and $D_v=\{v\}\cup N_{\rm green}(v)$. These $n$ indexed sets have size $k$ and each vertex belongs to exactly $k$ of them.
+
+\begin{theorem}\label{finite}
+There is a second tour throughout the following inclusive ranges.
+\begin{center}
+\normalfont\begin{tabular}{rrr}
+\toprule
+Degree & Even order at most & Odd order at most\\\midrule
+12 & 184 & 179\\
+14 & 492 & 479\\
+16 & 3,986 & 3,921\\\bottomrule
+\end{tabular}
+\end{center}
+\end{theorem}
+\begin{theorem}\label{local}
+In degree $16$, for $n>30$, use the alternating assignment of Section~\ref{profile} and the counts of Section~\ref{counts}. A second tour exists if in some assignment either of the following holds.
+\begin{enumerate}
+\item Every bit has weighted count $W(i)\le14$.
+\item The indexed sets touching overloaded bits or their red neighbours contain fewer than $13{,}398$ counted windows in total. The bound also holds at equality.
+\end{enumerate}
+At even order it also suffices that a group preserving $G$, $C$ and both classes acts transitively on the bit positions.
+\end{theorem}
+
+Liu, Liu and Ning \cite[Theorems 1.3 and 1.4]{lln} give the unrestricted result for $r\ge17$ and a transversal theorem for $k\ge17$. We use their alternating selection rule and Harris's resampling criterion \cite{harris}. We allow private random choices for each neighbourhood, including whether to require it to be hit. Theorem~\ref{local} counts overlapping windows of four demands within free blocks. Overloaded bits have $W(i)\ge15$. These tests are sufficient. The unrestricted degree-16 problem remains unresolved here.
+\disclosure
+\newpage
+\section{From a missed set to a tour}\label{profile}
+For $n\le 2k$, deleting any red edge leaves minimum degree at least $k\ge n/2$. For completeness, the remaining graph is connected by the degree bound. For a longest path $v_1,\dots,v_m$ all neighbours of its ends lie on the path. Some $j<m$ has $v_1v_{j+1}$ and $v_jv_m$ both present, since the two index sets have total size at least $n>m-1$. Closing around the two parts gives a cycle through the path. Connectedness forces it to span. Hence assume $n>2k$ below.
+
+\begin{lemma}\label{miss}
+If a set $S$ independent on $C$ misses at most one indexed $D_v$, there is a second tour.
+\end{lemma}
+\begin{proof}
+A singleton meets only $k$ sets, so $|S|\ge2$. The gaps are the nonempty paths of $C-S$. If $D_v$ is missed, exempt the gap containing $v$. Otherwise exempt any gap. For each end of every other gap keep one green edge from it to $S$, just once at a singleton. These edges exist by domination. Discard all other green edges.
+
+Start spanning paths at $x\in S$ along a red edge $xy$ entering the exempt gap. Each maximal piece outside $S$ has a distinct predecessor in $S$ and stays in a single gap. All $|S|$ gaps must be visited, so each gets exactly one piece and the tip lies outside $S$. The last gap differs from the first. Its tip is a gap end of degree three.
+
+Thomason's rotation \cite{thomason} reverses the suffix after a neighbour of the tip other than $x$ or its predecessor. Moves are reversible, giving path degree two minus the indicator of adjacency to $x$. Thus evenly many paths close. Closing is bijective with tours through $xy$, including $C$. This proves the lemma, in fact with both red edges retained throughout the exempt gap.
+\end{proof}
+
+\subsection{Bits and demands}
+For even $n$ alternate $A,B$ on $C$. For odd $n$ omit a vertex $\rho$ and alternate on the path $C-\rho$. In either case let $P$ denote the remaining cycle or path. Use independent bits at the $B$ positions. Select the ones and every $A$ position with no neighbouring one in $P$. This gives an independent set $S$ on $C$, with $\rho$ always omitted when present.
+
+Write $D$ for an indexed neighbourhood with $\rho$ removed if applicable, and $\ell=|D|$. To miss $D$, its $B$ positions must be zeros. Each of its $A$ positions demands a neighbouring one. A demand with no available neighbour makes the miss impossible. A demand with only one neighbour outside the prescribed zeros forces that bit to one. Mark all demands met by forced ones and assign each to one such bit, using the first in a fixed order in case of a tie. Each forced bit receives one or two demands, since it gets its own forcing demand.
+
+The remaining demands are edges joining consecutive free bits in the order on $B$. They form disjoint paths, called blocks. A cycle would require all $n/2>k$ positions of $A$ in $D$. A block of length $m$ uses $m+1$ bits and forbids consecutive zeros.
+\newpage
+\section{Resampling with private choices}\label{probability}
+An atom specifies values of some independent finite-valued variables. For a finite family of bad atoms $\mathcal B$, assign positive weights $\mu(E)$ and, for any atom $T$, put
+\[
+ \Phi(T)=\prod_{(X=x)\in T}\left(1+
+ \sum_{\substack{E\in\mathcal B\\E\text{ requires }X\ne x}}\mu(E)\right).
+\]
+Here a summand must prescribe a particular different value. Moser--Tardos resampling \cite{mt} redraws the variables of a currently true bad atom, selected using only the past and present, until none is true. By Harris \cite[Proposition 2.14 and Theorem 2.9]{harris}, if
+\begin{equation}\label{harris}
+ \Pr(E)\big(\mu(E)+\Phi(E)\big)\le\mu(E)\quad(E\in\mathcal B),
+\end{equation}
+it terminates almost surely and the expected number of resamplings of each $E$ is at most $\mu(E)$. We use this finite-alphabet form because a seed may have several active values. We derive the terminal estimate needed here.
+
+\begin{lemma}\label{terminal}
+Under strict inequality in \eqref{harris}, an atom $T\notin\mathcal B$ holds at termination with probability at most $\Pr(T)\Phi(T)$.
+\end{lemma}
+\begin{proof}
+For an independent bit $Z$ of mean $\varepsilon$ add the bad atom $T\cap\{Z=1\}$ of weight
+\[
+ \delta=\varepsilon\Pr(T)\Phi(T)/(1-\varepsilon\Pr(T)).
+\]
+Its inequality holds with equality. All original inequalities persist for sufficiently small $\varepsilon>0$ by continuity and finiteness. Run the original rule, ignoring $Z$ while old atoms hold, and resample the new atom only when no old one holds. Up to the first such time the run on the original variables is unchanged and independent of $Z$. Therefore $\varepsilon$ times the original terminal probability is at most the expected number of new-atom resamplings, at most $\delta$. Divide and let $\varepsilon$ tend to zero.
+\end{proof}
+
+\subsection{Covers of a miss}
+A star in a word leaves a bit unspecified. For a block of $m$ demands use the disjoint cover
+\[
+ \begin{gathered}\mathcal W_0=\{*\},\quad \mathcal W_1=\{1*,01\},\quad
+ \mathcal W_2=\{*1*,101\},\\
+ \mathcal W_m=*1\,\mathcal W_{m-2}\ \cup\ 101\,\mathcal W_{m-3}\quad(m\ge3).\end{gathered}
+\]
+Indeed a one at the second position meets the first two demands. A zero there forces both neighbours to one and meets the first three. The base cases follow by inspection. Together with prescribed zeros and forced ones, a word from each block describes an atom of the miss.
+
+We can use an indexed family of nonempty sets $K$ called cores, assigning to each $v$ one $K(v)\subseteq D_v\cap V(P)$. Normally these are just the indexed $D$. Give each core its own seed, independent of all bits and other seeds, off with probability $1-u_K$. Active seed values specify a cover of the miss, possibly overlapping. A bad atom fixes one active seed value and one atom of that cover. Omit zero-probability seed values and impossible misses.
+\newpage
+\section{The load inequality}\label{load}
+Give a required zero at bit $i$ weight $a_i>0$ and a required one weight $b_i>0$. For an atom let $w$ be the product of these weights over its bit requirements, excluding the seed. Assume every miss atom has at least one bit requirement, as holds here. Conditional on activation, let $\omega_K$ be the average total cover weight and $\kappa_j(K,i)$ the conditional average weight of atoms prescribing $j$ at $i$. Interpret products with $u_K=0$ as zero. Choose an inactive cover of mass $I_K$, which may differ from $\omega_K$.
+
+\begin{theorem}[Per-bit loads]\label{lw}
+Suppose $u_K\omega_K\le\theta<1$ for every core. Put $c=1/(1-\theta)$ and
+\[
+ \Lambda_j(i)=c\sum_K u_K\kappa_j(K,i),\qquad
+ \frac{a_i}{1+\Lambda_1(i)}+\frac{b_i}{1+\Lambda_0(i)}\ \ge\ 1\quad(i\in B).
+\]
+Under these inequalities there are bit probabilities giving almost sure termination with every active core hit. With strict bit inequalities the terminal probability of missing $K$ is at most $(1-u_K)cI_K$. Even with weak inequalities a second tour exists if
+\begin{equation}\label{budget}
+ \sum_v (1-u_{K(v)})c I_{K(v)}<2 .
+\end{equation}
+\end{theorem}
+\begin{proof}
+Choose positive zero and one probabilities $q_i,p_i$ summing to one, with $q_i(1+\Lambda_1(i))\le a_i$ and $p_i(1+\Lambda_0(i))\le b_i$. Both can be strict at a strict bit. For a bad atom $E$ of seed value $\sigma$ use $\mu(E)=c\Pr(\sigma)w(E)$. The loads are precisely the total $\mu$ prescribing each bit value. Let $L$ be the total $\mu$ prescribing another value of the same seed. Then $L+\mu(E)\le c u_K\omega_K\le c\theta$. Multiplying the bit bounds gives
+\[
+ \Pr(E)\big(\mu(E)+\Phi(E)\big)
+ \le \Pr(\sigma)w(E)\big(\mu(E)+1+L\big)\le\mu(E).
+\]
+The first inequality is strict when all bit bounds are strict. Avoidance hits all active cores. In the strict case apply Lemma~\ref{terminal} to each inactive atom, including its off seed. Its seed factor is at most $1+c\theta=c$. Summing gives the stated terminal bound, even for an overlapping cover.
+
+For weak inequalities replace each $u_K$ by $(1-\eta)u_K$. Bit inequalities with positive total load become strict. A bit with zero load occurs in no bad atom, so needs no strictness. Keeping $c$ fixed, the miss budget stays below two for small $\eta>0$. A missed $D_v$ forces a miss of $K(v)$, so some terminal outcome misses at most one indexed neighbourhood. Apply Lemma~\ref{miss}.
+\end{proof}
+
+With constant $a,b$ and any $h>0$, a convenient strict test is $\Lambda_1+h\Lambda_0\le T$ and
+\begin{equation}\label{square}
+ 0<1+h+T-a-hb,\qquad (1+h+T-a-hb)^2<4abh .
+\end{equation}
+Indeed Cauchy--Schwarz bounds the bit sum below by $(\sqrt a+\sqrt{hb})^2/(1+h+T)$.
+\newpage
+\section{A local count in degree sixteen}\label{counts}
+Set $k=15$. A possible miss has $z$ zeros, $f_1,f_2$ forced bits assigned one and two demands respectively, and a multiset $\mathcal M$ of free block lengths. Its profile satisfies
+\[
+ \ell=z+f_1+2f_2+\sum_{m\in\mathcal M}m,\qquad f_1+f_2\le2z+1.
+\]
+Indeed each forced bit has a distinct forcing demand. Its other neighbour is a prescribed zero, unless the demand is at the unique $A$ endpoint in the odd case. A zero borders at most two demands. For even order omit the $+1$.
+
+Let $N(D)=\sum_{m\in\mathcal M}\max(0,m-3)$ count overlapping windows of four consecutive free demands. Put $N(D)=0$ for an impossible miss. Define
+\[
+ \begin{gathered}W(i)=\sum_{x\in\{i\}\cup N_P(i)}\ \sum_{D\ni x} N(D),\quad
+ O=\{i\in B:W(i)\ge15\},\\ O^+=O\cup N_P(O),\quad
+ N^O=\sum_{D\,:\,D\cap O^+\ne\varnothing} N(D).\end{gathered}
+\]
+Thus $W$ counts incidences, whereas $N^O$ counts each indexed set once. Use exact decimals
+\[
+ a=.697,\quad b=.376,\quad h=.51,\quad M=.55361,\quad
+ \theta=1.4a^{15},\qquad c=(1-\theta)^{-1}.
+\]
+Use $\mathcal W_m$ in both covers and a fair active seed direction, common to all blocks of a set. The total block weight $g_m$ is independent of direction. Put
+\[
+ P_m=g_m/a^m,\quad R=\prod_{m\in\mathcal M,\ m\ge4}P_m,\quad
+ p=\frac{\omega_D}{a^\ell}=\frac{b^{f_1+f_2}}{a^{f_1+2f_2}}\prod_{m\in\mathcal M}P_m .
+\]
+The inactive mass is $I_D=a^\ell p$.
+
+\subsection{Charging a bit}
+The relative charge of a bit in one profile is $(\kappa_1+h\kappa_0)/a^\ell$. At a prescribed zero it is $hp$, with allowance $h$. At a forced bit assigned $j$ demands it is $p$, with allowance $jM$. At position $s$ of a free block of length $m$, let $w_s$ be its sum of word weights, multiplied by $1,h,0$ according as the position carries a one, zero or star, averaged over directions. The relative charge is $p w_s/g_m$ and the allowance is $jM$ for $j$ incident demands. Let $\nu$ denote charge divided by allowance.
+
+The exact checks in Section~\ref{checks} give, for every profile and position,
+\begin{equation}\label{roles}
+\begin{gathered}
+ p< U=1.392,\qquad p\le R,\qquad 1\le R\le1+L N(D),\quad L=.032648,\\
+ \nu\le 1+L_0 N(D),\qquad \nu\le R,\qquad L_0=.03216 .
+\end{gathered}
+\end{equation}
+The last bound $\nu\le R$ concerns the \emph{whole profile}. For a singleton block the stronger bound $w_s\le jM g_m$ fails, as the checker confirms.
+\newpage
+\section{Using the local bounds}\label{cap}
+Start with $u_D=a^{15-\ell}$. By \eqref{roles}, the active mass $u_D\omega_D$ is less than $1.4a^{15}$. A bit is a prescribed zero of at most 15 sets. Each of its at most two neighbours occurs in 15 sets. A neighbouring demand in one set is charged at this bit at most once, either as an assigned demand or as an edge of a free block. Thus the allowances at a bit sum to at most
+\[
+ H=15h+30M.
+\]
+In the excess term $L_0 N(D)$ each zero is charged once through its own position, and each group of $j$ demands through its $j$ neighbouring positions. These are all counted in $W(i)$, even when they come from the same set. Since $h<M$, at any bit with $W(i)\le14$,
+\[
+ \Lambda_1(i)+h\Lambda_0(i)\le c a^{15}\big(H+14 M L_0\big)<.1098.
+\]
+Condition \eqref{square} holds with $T=.1098$. Only the 15 sets containing $\rho$ at odd order have $u_D<1$. Their contribution to \eqref{budget} is at most $15(1-a)cUa^{14}<.04066$. This proves the first test of Theorem~\ref{local}.
+
+\subsection{Concentrating the loss}
+For each set meeting $O^+$ divide its activation by its own $R$. This never increases any load. At a bit in $O$ every incidence comes from such a set. Since $\nu/R\le1$, its load is bounded by $c a^{15}H$, so \eqref{square} holds throughout.
+
+For a modified set of size 15, write $p=QR$ where $Q\le1$. Its miss bound is
+\[
+ c a^{15} Q(R-1)\le c a^{15}L N(D).
+\]
+For size 14 the corresponding bound is $c a^{14} Q(R-a)$. Using
+\[
+ Q(R-a)=aQ(R-1)+(1-a)p
+\]
+shows that the additional cost is at most $(1-a)cUa^{14}$. The same additional term covers an unmodified 14-set by itself. The entire miss budget is therefore bounded by
+\begin{equation}\label{end}
+ c a^{15} L N^O +15(1-a)c U a^{14}
+ < .000146239\, N^O + .04066 .
+\end{equation}
+At $N^O=13{,}398$ the right side is $1.999970122$. At the next integer this estimate exceeds two. This proves the second test, with its endpoint. One must count sets meeting neighbours of $O$ too, since a bit can receive a charge through a demand without belonging to the corresponding set.
+
+\subsection{Counting overlapping windows}
+A free block of seven demands contributes four windows. The lines below mark their first and last demands. The circles are the eight bit positions.
+\begin{center}
+\begin{tikzpicture}[x=1.04cm,y=.24cm,font=\small]
+\draw (0,0)--(7,0);
+\foreach \x in {0,...,7} {\draw[fill=white] (\x,0) circle (2.25pt);}
+\foreach \x in {0,...,6} {\node[above] at (\x+.5,.16) {$d_{\the\numexpr\x+1\relax}$};}
+\foreach \x in {0,...,3} {\draw[line width=.9pt] (\x+.5,-1.4-\x)--++(3,0);
+\foreach \a in {.5,3.5} \fill (\x+\a,-1.4-\x) circle (1.3pt);}
+\end{tikzpicture}
+\end{center}
+\noindent If the set contains both neighbours of $i$ and misses $i$ itself, this block contributes eight to $W(i)$. If $i$ is overloaded, the same block contributes just four to $N^O$.
+\newpage
+\section{Symmetry and the limit of averaging}\label{dual}
+At even order take $u_D=1$. Sum the relative charges of Section~\ref{counts} over all bits for one set. Write $L_z$ for the maximum of this sum over size-15 profiles with $z$ prescribed zeros and $f_1+f_2\le 2z$. Impossible misses have zero load and can be included at their actual value of $z=|D\cap B|$. The mean of $z$ is $15/2$, since every bit belongs to 15 sets.
+
+There are two sets per bit on average. The mean of $\Lambda_1+h\Lambda_0$, divided by $c a^{15}H$, is at most
+\begin{equation}\label{av}
+ \max_{0\le i\le7<j\le15}
+ \frac{(2j-15)L_i+(15-2i)L_j}{(j-i)H}<.866 .
+\end{equation}
+Indeed a linear maximum over distributions with fixed sum and mean is attained on at most two points. With three positive masses a nonzero perturbation preserving both equations exists in either direction. Move without decreasing the objective until a mass vanishes. The two-point weights give \eqref{av}, whose numerical bound is checked below.
+
+If a group preserving $G,C,A,B$ acts transitively on $B$, every bit has the mean load. The fair common reading direction removes any dependence on reflection. The assignment of met demands changes only the accounting, since the same ones are forced. Hence \eqref{square} holds and the miss budget is zero. This proves the last assertion of Theorem~\ref{local}. In particular invariance under a shift by two positions suffices.
+
+\subsection{The precise weighted question}
+Fix the seed laws and covers, $0<\theta<1$ and the bit probabilities $p_i, q_i=1-p_i$ in $(0,1)$. As functions of the log weights $\log a_i,\log b_i$, consider
+\[
+ G_i=\log\frac{q_i(1+\Lambda_1(i))}{a_i},\qquad
+ H_i=\log\frac{p_i(1+\Lambda_0(i))}{b_i},\qquad
+ J_K=\log\frac{u_K\omega_K}{\theta}.
+\]
+Omit identically zero masses from the last family. Each function is convex by the log-sum-exp formula, since masses and loads are sums of monomials with nonnegative coefficients. Either some weights make every function strictly negative, or a nonzero nonnegative linear combination is everywhere nonnegative. Indeed the set of constraint vectors plus the nonnegative orthant is convex. If disjoint from the open negative orthant, a separating functional is nonnegative coordinatewise by upward closure, and its supremum on the negative orthant is zero. The converse is immediate.
+
+For example, in the even setting above take $p_i=.3$ and the constant weights of Section~\ref{counts}. Put $S=.866c a^{15}H<1-h$. For mean loads $x,y$ with $x+hy\le S$, $(1+x)(1+y)\le1+S/h$ by substitution. Since $.21(1+S/h)<ab$, concavity of $\log$ gives $\sum_i(G_i+H_i)<0$. This excludes one weighting. Whether suitable probabilities defeat \emph{every} nonzero nonnegative weighting, including weights on the mass constraints, remains open here.
+\newpage
+\section{Separate allowances for zeros and demands}\label{finitecalc}
+We prove Theorem~\ref{finite} with different parameters. Run both choices of $A$ separately, keeping the same omitted vertex if any. The estimates will be averaged. The probabilities and outcomes of the two experiments need no coupling.
+
+Use the following exact parameters, with $k=r-1$ and $c=1/(1-\gamma a^k)$.
+\begin{center}\small
+\begin{tabular}{rrrrrrrr}
+\toprule
+$k$ & $a$ & $b$ & $h$ & $\alpha$ & $\beta$ & $\gamma$ & $d$\\\midrule
+11 & .666601 & .336946 & .494945 & .00009 & .08326 & .08326 & 0\\
+13 & .6877867 & .3526938 & .50122 & .181359 & .481035 & .481035 & 1\\
+15 & .70507927 & .36638619 & .5178966 & .4515293 & .8826315 & .90306 & .8755634\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The inactive cover is always the disjoint one. In the active seed choose a fair common reading direction. If there is exactly one block of length one, independently use the overlapping cover $\{1*,*1\}$ there with probability $d$ when $z>0$, and with probability one otherwise. In all other cases keep the disjoint covers. This rule applies to entire blocks, never to a recursive suffix. The seed value includes all choices.
+
+For each block of length $m$ let $g$ be its mean total active word weight. Its normalised mass is $g/a^m$. At each position use the charge $w_s$ of Section~\ref{counts}, averaging over the cover choice too. Record the maximum of $w_s/(jg)$ over positions with $j$ incident demands. Treat a forced one assigned $j$ demands as a group of mass $b/a^j$ with ratio $1/j$.
+
+Let $P_D$ be the product of the normalised masses and $R_D$ the maximum ratio (zero for no groups). Then $\omega_D=a^\ell P_D$. Indeed the total weight of a block does not depend on direction and at most one block has a random cover. For a position inside that random block the remaining factors are constant. For any other position the random block contributes its mean independently of direction. Thus each incident demand costs at most $a^\ell P_D R_D$ before activation and scaling by $c$.
+
+With $H_D=\beta$ for $z>0$ and $\gamma$ otherwise, take
+\[
+ u_D=\min\left\{1,\ \frac{a^{k-\ell}H_D}{P_D},\
+                  \frac{a^{k-\ell}\alpha}{P_D R_D}\right\},
+\]
+omitting the last term at ratio zero. Hence $u_D\omega_D\le\gamma a^k$. At a bit each prescribed zero contributes at most $ch\beta a^k$ to $\Lambda_1+h\Lambda_0$ and each incident demand at most $c\alpha a^k$. At most $k$ zeros and $2k$ incident demands give
+\[
+ T=kc a^k(2\alpha+h\beta).
+\]
+All three rows satisfy \eqref{square}. Theorem~\ref{lw} consequently bounds the probability of an inactive miss by $(1-u_D)c I_D$ with $I_D$ computed from the disjoint covers. The next step reduces some of these bounds after resampling.
+\newpage
+\section{The gain from interchanging the classes}\label{discount}
+After termination add every unselected $B$ vertex with no selected $A$ neighbour. This preserves independence. For $n\le2k+4$ keep the old estimates. At larger odd orders also keep them on sets originally containing $\rho$ or a vertex at red distance two from $\rho$. We describe the improvement for all other sets.
+
+Flag a possible miss if it has a singleton block and no forced ones. A flag in one experiment gives a discount in the \emph{opposite} experiment. To see this take the singleton demand at $x$. Its neighbours are free bits, neither in $D$. Neither position two steps away belongs to $D$, since an adjacent demand would extend the block or create a forced one. Both positions exist. The demand is not a path end, and the distance-two exclusions handle the other possible loss of a neighbour.
+
+In the opposite experiment $x$ is a prescribed zero. For it to stay unselected, some adjacent $A$ vertex must have been selected. Hence at least one of the two neighbouring bits in $B$ order must be zero. Neither bit is prescribed zero. Each is free outside the blocks, forced to one, or a block endpoint, since the intervening $A$ positions are outside $D$. If both are block endpoints they belong to different blocks. In a path $x$ separates them, and around a cycle the other route needs $|B|-2>k$ demands.
+
+Let $(s,t)$ be the ratios of cover masses on imposing a zero or a one at such a bit to the unrestricted mass. For a free bit and a forced one take $(a,b)$ and $(0,1)$ respectively. For an endpoint of an $m$-block take
+\[
+ (s,t)=\left(\frac{ab\,g_{\max(0,m-2)}}{g_m},\frac{b\,g_{m-1}}{g_m}\right),
+\]
+where $g_m$ now always means disjoint mass. A zero forces the next bit to one, whereas a one removes only the first demand. We can use these fresh covers because Lemma~\ref{terminal} applies to each refined inactive atom. Splitting first at either bit, the cost of requiring at least one zero is at most
+\[
+ \min(s+t s',\,s'+t's)\le\delta=a(1+b)<1.
+\]
+The finite inequality checks every pair of endpoint types. An impossible opposite miss already has bound zero.
+
+For size $\ell$ let $J(m,e)$ be the maximum of $(1-u_D)cI_D$ over profiles with $m=\ell-z$ demands and flag $e$, or zero for an empty class. The opposite assignment has $\ell-m$ demands. The averaged bound is therefore
+\[
+ \max_{m,e,f}\frac{\delta^f J(m,e)+\delta^e J(\ell-m,f)}{2}.
+\]
+Call these values $p,q$ for sizes $k,k-1$ respectively and $p_0,q_0$ with $\delta=1$. The bounds are maxima over a superset of feasible pairs, which is sufficient. A set with impossible miss in one assignment may use a zero contribution and flag zero there.
+\newpage
+\section{Exact finite checks}\label{checks}
+The verifier \texttt{loads.py} uses rational arithmetic for every comparison. It expands the disjoint words for $m=0,\ldots,15$ and checks coverage and disjointness on every binary string of length $m+1$. For each size $\ell$ it loops over $z=0,\ldots,\ell$, then $f_2$ and $f_1$ with $f_1+2f_2\le\ell-z$, then the integer partitions of $\ell-z-f_1-2f_2$. Every free block contributes one part. Direction averages are computed position by position.
+
+For Theorem~\ref{local} use $f_1+f_2\le 2z+1$, giving 2,303 profiles of size 14 and 3,249 of size 15. For \eqref{av} restrict to size 15 and $f_1+f_2\le2z$. The maxima of $p$, $(\nu-1)/N$ and $(R-1)/N$ are below $1.39178,.032156,.032648$ respectively, taking ratios only when $N>0$. At zero windows the program checks $R=1$ and $\nu\le1$ directly. It checks $\nu\le R$ in every case and obtains a bound below $.866$ in \eqref{av}.
+
+For Theorem~\ref{finite} retain even the profiles excluded by the forcing inequality. The next table gives the counts and rounded upper bounds for the total expected misses at the claimed endpoints. All decisions use the unrounded values.
+\begin{center}\small
+\begin{tabular}{rrrrr}
+\toprule
+$k$ & Profiles of size $k$ & Size $k-1$ & Even endpoint & Odd endpoint\\\midrule
+11 & 1,084 & 719 & 1.987788 & 1.995320\\
+13 & 2,347 & 1,609 & 1.999885 & 1.994956\\
+15 & 4,802 & 3,380 & 1.999746 & 1.999502\\
+\bottomrule
+\end{tabular}
+\end{center}
+The checks give $0<p\le p_0\le q_0$, $p\le q\le q_0$ and $(2k+4)q_0<2$. For larger even orders the total is at most $np$. For larger odd orders it is at most
+\[
+ np+k(q_0-p)+2k(p_0-p).
+\]
+Exactly $k$ sets contain $\rho$ and at most $2k$ further sets contain a position two steps from it. These increasing bounds and the table show that one experiment has mean below two. Some enlarged set therefore misses at most one neighbourhood. Lemma~\ref{miss} proves Theorem~\ref{finite}.
+
+\smallskip
+\noindent{\small\textit{Provenance.} Mack Grenfell is the named contributor. Earlier AI research supplied the finite-order construction. Claude Opus work included the corrected load proof and dual formulation. OpenAI Codex wrote this note and independently recomputed the bounds with simplified local constants. \texttt{Bounds.lean} checks the integer scaling, cap and endpoint arithmetic in Lean 4.24.0. The profiles are checked in Python. The graph and probability arguments are written proofs relying on Harris's theorem.\par}
+
+\begin{thebibliography}{9}
+\small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{harris} D.~G.~Harris, Lopsidependency in the Moser--Tardos framework: Beyond the lopsided Lov\'asz Local Lemma, \emph{ACM Trans. Algorithms} \textbf{13} (2016), Article 17. Numbering from \href{https://arxiv.org/abs/1610.02420v4}{arXiv:1610.02420v4}.
+\bibitem{lln} H.~Liu, X.~Liu and B.~Ning, Every $r$-regular Hamiltonian graph with $r\ge17$ contains a second Hamilton cycle, \href{https://arxiv.org/abs/2611.06985v1}{arXiv:2611.06985v1} (2026).
+\bibitem{mt} R.~A.~Moser and G.~Tardos, A constructive proof of the general Lov\'asz Local Lemma, \emph{J. ACM} \textbf{57} (2010), Article 11.
+\bibitem{thomason} A.~G.~Thomason, Hamiltonian cycles and uniquely edge colourable graphs, \emph{Ann. Discrete Math.} \textbf{3} (1978), 259--268.
+\end{thebibliography}
+\end{document}
