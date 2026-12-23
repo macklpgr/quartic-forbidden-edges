@@ -11,6 +11,12 @@ n 9 complements 2316 triple constructions 18936 with strict overlap 18936
 beta 0 terms 110 total 41520 good 5784 bad 35736 bad nonzero 0 planted ones 24
 beta 1 terms 72 total 41520 good 5784 bad 35736 bad nonzero 0 planted ones 24
 Removing the final beta=1 term gives 1616 bad nonzero values.
+54 vertices, circuits 5 5 44 bans 14 least spacing 2
+block: 1 spanning path from 0 to 12, also after 512 sets
+tours avoiding the bans: 1 with 0 different from C
+a second tour of the full graph uses 2 of the bans
+closed sections: simple, circuits 16
+seed: 1 spanning path from 1 to 15. 512 chord sets, 18 with path degrees, 1 connected
 selection n 12 k 3 sets / possible / opposite singleton tests 440 428 180
 selection n 13 k 3 sets / possible / opposite singleton tests 572 540 54
 selection n 14 k 4 sets / possible / opposite singleton tests 2002 1848 490

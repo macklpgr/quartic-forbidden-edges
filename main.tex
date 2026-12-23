@@ -10,7 +10,7 @@
 \definecolor{ink}{HTML}{242424}
 \definecolor{head}{HTML}{494949}
 \hypersetup{linkcolor=ink,urlcolor=ink,citecolor=ink,pdfauthor={Mack Grenfell},
- pdftitle={Forbidden edges and straight vertices in Hamiltonian quartic graphs},pdfsubject={22 December 2026. Primarily AI-generated research and exposition. Partial automated checks.}}
+ pdftitle={Forbidden edges and straight vertices in Hamiltonian quartic graphs},pdfsubject={Version 2, 23 December 2026. Primarily AI-generated research and exposition. Partial automated checks.}}
 \pagestyle{fancy}\fancyhf{}\renewcommand{\headrulewidth}{0pt}
 \fancyhead[L]{\color{head}\small\itshape Forbidden edges and straight vertices}
 \fancyhead[R]{\color{head}\small\thepage}
@@ -25,6 +25,7 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{proposition}[theorem]{Proposition}
 \newtheorem{corollary}[theorem]{Corollary}
+\newtheorem*{example}{Example (54 vertices)}
 \setlength{\parindent}{1.25em}
 \setlength{\emergencystretch}{1.45em}
 \widowpenalty=9000\clubpenalty=9000\raggedbottom
@@ -36,10 +37,10 @@ Mack Grenfell is the contributor. AI systems generated most of the mathematics, 
 \begin{center}
 {\fontsize{23}{27}\selectfont Forbidden edges and straight vertices\\in Hamiltonian quartic graphs\par}
 \vspace{9pt}Mack Grenfell\par
-\vspace{3pt}{\small 22 December 2026}
+\vspace{3pt}{\small Version 2 \quad 23 December 2026}
 \end{center}
 \begin{abstract}
-Fix a Hamilton cycle $C$ in a simple quartic graph. A second cycle can keep more than half the edges of $C$ when the complementary factor of $C$ is a single circuit, or has exactly one odd circuit. A finite search gives this conclusion through order 18 for every complementary factor. We study the weaker requirement of keeping two consecutive edges, give a parity test on three vertices and show how to lift tours through a triangle replacement. For a three-circuit reduction of Sheehan's conjecture we verify a two-triangle case with two forbidden edges.
+Fix a Hamilton cycle $C$ in a simple quartic graph. A second cycle can keep more than half the edges of $C$ when the complementary factor of $C$ is a single circuit, or has exactly one odd circuit. A finite search gives this conclusion through order 18 for every complementary factor. We study the weaker requirement of keeping two consecutive edges, give a parity test on three vertices and show how to lift tours through a triangle replacement. For a three-circuit reduction of Sheehan's conjecture we verify a two-triangle case with two forbidden edges. The reduction's sufficient condition fails in a 54-vertex example with 14 forbidden edges. The case of two stays open. By a method of Brinkmann and De Pauw, the conjecture is equivalent over all orders to its versions prescribing a vertex, or one edge kept and one avoided.
 \end{abstract}
 
 Call a Hamilton cycle a \emph{tour}, counted by its undirected edge set. Colour the edges of the given tour $C$ red. The other edges form a green $2$-factor $Q$ with $q$ circuits. Number the $n$ vertices from $0$ around $C$, cyclically. Sheehan's question \cite{sheehan} asks for a tour $D\ne C$. We ask how much of $C$ one can keep.
@@ -60,7 +61,7 @@ Here a cycle in a set operation denotes its edge set. A tour with fewer than $n/
 \]
 uses two green edges and goes straight at $0,1,2,5,8$.
 
-Section 7 of the earlier quartic manuscript \cite{quartic} gives the sparse reduction below and the straight-vertex cases for $q\le3$. We give a self-contained treatment, including a separate proof for consecutive marks. Sections~\ref{lift} and~\ref{triangles} treat the lift and the two forbidden edges. The general straight-vertex question and Sheehan's conjecture remain open here.
+Section 7 of the earlier quartic manuscript \cite{quartic} gives the sparse reduction below and the straight-vertex cases for $q\le3$. We give a self-contained treatment, including a separate proof for consecutive marks. Sections~\ref{lift} and~\ref{triangles} treat the lift and the two forbidden edges. The general straight-vertex question and Sheehan's conjecture remain open here. Version 2 adds Sections~\ref{sparse} and~\ref{equiv}.
 \disclosure
 \newpage
 \section{Reducing the number of circuits}\label{merge}
@@ -72,6 +73,8 @@ The following assertion would imply Sheehan's conjecture for all simple quartic 
 \begin{proof}
 For $q\le2$ use Corollary~\ref{straight}, proved below. Otherwise choose a red crossing $e$, which exists by connectedness of $C$. Cut one green edge in each of the $q-2$ other circuits. Join the resulting paths in any cyclic order with new labelled green links. When there is only one path, restore its original edge. Forbid precisely these $q-2$ links. Each path has at least two edges. The graph after deleting the forbidden edges is literally the original graph minus the cuts, so the admissible tours on the two sides coincide.
 \end{proof}
+
+\noindent The implication is correct, but the assertion is false as a universal statement. An example with 14 forbidden edges follows the figure.
 
 \begin{center}
 \begin{tikzpicture}[x=1cm,y=1cm,font=\small]
@@ -90,6 +93,43 @@ For $q\le2$ use Corollary~\ref{straight}, proved below. Otherwise choose a red c
 
 {\small Deleting the dashed edges leaves the same two paths. The red tour is unchanged.}
 \end{center}
+
+\subsection{The sufficient condition fails in general}\label{sparse}
+Call the graph on $0,\ldots,12$ formed by the red path in this order and the four green paths
+\begin{equation}\label{block}
+ (2,0,6),\qquad (4,12,8),\qquad (7,3,10),\qquad (9,5,1,11)
+\end{equation}
+the \emph{block}. It has $12$ red and $9$ green edges. Its red path is its only spanning path from $0$ to $12$. The program \texttt{sparse.py} checks this by direct search and again by testing all $2^9$ sets of green edges.
+
+\begin{example}
+Let $C=(0,1,\ldots,53)$. Translate \eqref{block} by $1,14,27,40$ to obtain blocks $A,M,N,D$ on the intervals $1$--$13$, $14$--$26$, $27$--$39$, $40$--$52$. Close the fourth green path of $M$ through $0$ and that of $N$ through $53$, giving
+\[
+ R=(0,23,19,15,25),\qquad S=(53,36,32,28,38).
+\]
+Join the other fourteen green paths in the following cyclic order to form $Z$, reading the three rows in succession and returning to $3$.
+\[
+\begin{gathered}
+ 3,1,7\mid 42,40,46\mid 5,13,9\mid 44,52,48\mid 8,4,11\mid\\
+ 47,43,50\mid 10,6,2,12\mid 49,45,41,51\mid 16,14,20\mid\\
+ 29,27,33\mid 18,26,22\mid 31,39,35\mid 21,17,24\mid 34,30,37\mid
+\end{gathered}
+\]
+Let $B$ consist of the fourteen edges of $Z$ at the bars, the last one being $37$--$3$. Then $C$ is the only tour avoiding $B$, whether or not a red edge is prescribed.
+\end{example}
+
+The circuits $R,S,Z$ have lengths $5,5,44$ and partition the vertices. No green edge is red and none is repeated, so the graph is simple and quartic. Every section of $Z$ has at least three vertices, leaving at least two edges between successive forbidden edges. The red edge $e=\{53,0\}$ joins $R$ to $S$. Thus all hypotheses in Proposition~\ref{reduce} hold and the requested tour does not exist.
+
+\begin{proof}
+Delete $B$. The remaining green edges lie inside the four blocks, except for $0$--$23$, $0$--$25$, $53$--$36$ and $53$--$38$. Hence the only edges between $\{0,\ldots,26\}$ and $\{27,\ldots,53\}$ are $26$--$27$ and $53$--$0$, and a tour $D'$ avoiding $B$ uses both. Remove $0$ and $53$ from $D'$. This leaves a path $P$ spanning the four blocks, whose ends are neighbours of $0$ or $53$. The only edges between different blocks are now the bridges $13$--$14$, $26$--$27$, $39$--$40$. Since $P$ crosses each of them exactly once, it has one end in $A$ and one in $D$. The only neighbour of $0$ or $53$ in $A$ is $1$, and the only one in $D$ is $52$. Therefore $P$ runs from $1$ to $52$ and restricts to a spanning path of each block between its two red ends. All four are red by the uniqueness for the block, so $D'=C$.
+\end{proof}
+
+The program also finds this by a search of the whole graph. After the deletions 28 vertices have degree three, so this is not a counterexample to Sheehan's conjecture. The quartic graph itself has other tours, for instance
+\[
+ (0,53,52,\ldots,38,\,28,29,27,26,\ldots,22,\,31,32,33,34,30,37,36,35,\,21,20,\ldots,1),
+\]
+which uses the forbidden edges $22$--$31$ and $35$--$21$. The example does arise from the construction in the proof above. Closing each of the fourteen sections by an edge between its ends gives a simple quartic graph with sixteen green circuits, and cutting these closing edges gives the same allowed graph. Thus the requested tour can be missing for a given choice of the cut edges. The example does not exclude a favourable choice of $e$ and the cuts. It also says nothing about $|B|=2$, the case considered next and in Section~\ref{triangles}, which remains open.
+
+\subsection{Two and three forbidden edges}
 
 \noindent\textit{Two bans.}
 For labelled multigraphs, allowing digons, the four-circuit assertion with one edge forbidden in each of the two untouched circuits is equivalent to the three-circuit assertion with two vertex-disjoint edges forbidden in $Z$. Merging gives one direction. Conversely cutting the two forbidden edges of $Z$ leaves paths with at least two vertices each. Close them separately and forbid the closures. A one-edge path becomes a digon. A forbidden parallel copy of a red edge cannot be used for a free exchange.
@@ -347,19 +387,111 @@ There were no full leaves for $5\le n\le13$, and simplicity forces $n\ge5$. Ties
 
 The finite conclusion concerns all $q$. Neither the four-chord pruning rule nor the finite search provides an order-independent bound on the number of changes.
 \newpage
+\section{Equivalent forms over all orders}\label{equiv}
+Brinkmann and De Pauw \cite{bdp} construct uniquely Hamiltonian graphs by splicing, developing a method of Fleischner \cite{fleischner}. Their Corollary 3.12 shows that a 3-connected uniquely Hamiltonian quartic graph exists if and only if there is what they call a $\{4\}$-seed. This is a graph violating statement~(\ref{four}) below, with an additional connectivity condition. We use their method without that condition to compare Sheehan's conjecture with versions prescribing a vertex or two edges. The splicing rules, the 15-vertex graph and the first five substitutions are theirs or Fleischner's. We claim no priority for the equivalence.
+
+\begin{theorem}\label{equivalent}
+The following statements are equivalent, each taken over all orders. In (\ref{one})--(\ref{three}), $G$ is any simple quartic graph and $C$ any tour of $G$.
+\begin{enumerate}
+\item\label{one} There is a tour $D\ne C$.
+\item\label{two} For each vertex $v$ there is a tour $D\ne C$ containing both edges of $C$ at $v$.
+\item\label{three} For each edge $a\in C$ and each edge $b\notin C$ there is a tour $D\ne C$ containing $a$ and avoiding $b$.
+\item\label{four} Let $H$ be a simple graph on $n\ge2$ vertices formed by a spanning path $P$ and $n-1$ further edges, with one or two further edges at every vertex. Then $H$ has a spanning path other than $P$ with the same ends.
+\end{enumerate}
+If (\ref{four}) fails for some $H$ on $n$ vertices, there is a simple quartic graph on $20n+38$ vertices with exactly one tour.
+\end{theorem}
+
+The equivalence is between universal statements. The construction changes the graph and its order, so it does not turn a second tour of a given graph into one of the same graph satisfying a prescription. The assertion that some $D\ne C$ is straight at an unspecified vertex lies between (\ref{two}) and (\ref{one}). It is therefore also equivalent to them over all orders.
+
+\subsection{From paths to tours}
+Clearly (\ref{two}) and (\ref{three}) each imply (\ref{one}). Assume (\ref{four}).
+
+For (\ref{two}), delete $v$ from $G$. The red path $C-v$ has $n=|V(G)|-1$ vertices, and $|V(G)|-2=n-1$ green edges remain. The two green neighbours of $v$ are distinct and each keeps one green edge. All other vertices keep two. Statement (\ref{four}) gives another spanning path with the same ends, and restoring $v$ with its red edges gives $D$.
+
+For (\ref{three}), delete $a$ and $b$. This leaves a red spanning path on $n=|V(G)|$ vertices and $n-1$ green edges, with one green edge at each end of $b$ and two elsewhere. Take another spanning path with the same ends and restore $a$. This argument allows $a$ and $b$ to share an end.
+
+\subsection{Splicing}
+Suppose a simple graph $K$ has a unique spanning path between two specified vertices, its \emph{terminals}. Call this path red. Let $x$ be a nonterminal vertex of degree three with red neighbours $l,r$ and third neighbour $y$. Let $H$ be a disjoint simple graph with a unique spanning path between distinct vertices $s$ and $t$. Delete $x$, insert $H$ and add the edges $ls$ and $tr$. Join $y$ to each vertex of a set $U\subseteq V(H)$. The result $K'$ is simple, and replacing $x$ by the path of $H$ in the red path of $K$ gives a spanning path of $K'$ between the same terminals.
+
+\begin{lemma}[compare {\cite[Corollary 3.2 and Remark 3.4]{bdp}}]\label{splice}
+This is the only spanning path of $K'$ between the terminals if one of the following holds.
+\begin{enumerate}
+\item[\textup{(a)}] The vertex $y$ is a terminal.
+\item[\textup{(b)}] The edge $xy$ lies in a triangle of $K$.
+\item[\textup{(c)}] The set $U$ consists of the two ends of an edge of $H$ outside its specified path.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Let $T$ be a spanning path of $K'$ between the terminals. Both terminals lie outside $H$, so $T$ uses a positive even number of the edges leaving $H$. These are $ls$, $tr$ and the edges from $y$ to $U$, of which $T$ uses at most two.
+
+If $T$ uses no edge from $y$ to $U$, it uses $ls$ and $tr$ and spans $H$ by a path from $s$ to $t$. This path is unique. Contracting it to $x$ gives a spanning path of $K$ between the terminals, which is also unique. Thus $T$ is the specified path.
+
+If $T$ uses one edge from $y$ to $U$, it uses exactly one of $ls,tr$. It traverses $H$ once, and contracting $H$ to $x$ gives a spanning path of $K$ containing $xy$. The red path of $K$ avoids $xy$, a contradiction.
+
+Suppose finally that $T$ uses two edges from $y$ to $U$. They are all the edges of $T$ at $y$, so $y$ is not a terminal. This excludes (a). The only edges of $T$ leaving $V(H)\cup\{y\}$ are among $ls,tr$, and their number is positive and even. Both are used, and $T$ traverses $V(H)\cup\{y\}$ by a single path $T_0$ from $s$ to $t$. In case (c), $y$ lies on $T_0$ between the two ends of an edge $uw$ of $H$. Replacing $u\,y\,w$ by $uw$ gives a spanning path of $H$ from $s$ to $t$ different from the specified one, a contradiction. In case (b), replace $T_0$ by $x$. This gives a spanning path of $K-y$ between the terminals passing through $l\,x\,r$. The third vertex $w$ of the triangle is $l$ or $r$. Replacing the edge $xw$ by $x\,y\,w$ gives a spanning path of $K$ containing $xy$, again a contradiction.
+\end{proof}
+
+\subsection{From a missing path to a quartic graph}
+\begin{proof}[Proof that (\ref{one}) implies (\ref{four})]
+Suppose (\ref{four}) fails for $H$, and let $s,t$ be the ends of $P$. The numbers of further edges at the vertices sum to $2(n-1)$, so exactly two vertices have just one. Let $U$ be this pair. In $H$ each vertex lacks one edge for degree four if it is in $U$, and one more if it is $s$ or $t$. Inserting $H$ by a splice with this $U$ supplies all of them.
+
+Let $K_0$ be the graph with red path $1,2,\ldots,15$ and further edges
+\[
+ 1\text{--}10,\ \ 2\text{--}4,\ \ 5\text{--}11,\ \ 6\text{--}15,\ \ 7\text{--}9,\ \ 12\text{--}14,\ \ 3\text{--}8,\ \ 8\text{--}13,\ \ 3\text{--}13 .
+\]
+\begin{center}
+\begin{tikzpicture}[x=.86cm,y=.86cm,font=\small]
+\useasboundingbox (.6,-2.4) rectangle (15.4,2.4);
+\draw[line width=1.3pt] (1,0)--(15,0);
+\foreach \a/\b/\h in {1/10/62,2/4/50,7/9/50,12/14/50}{\draw[line width=.7pt] (\a,0) to[bend left=\h] (\b,0);}
+\foreach \a/\b/\h in {3/8/38,8/13/38,3/13/52}{\draw[line width=.7pt] (\a,0) to[bend right=\h] (\b,0);}
+\draw[line width=.7pt] (6,0) to[bend left=46] (15,0);
+\draw[densely dashed,line width=.75pt] (5,0) to[bend left=42] (11,0);
+\foreach \x in {1,...,15}{\node[draw,circle,inner sep=0pt,minimum size=4.6mm,fill=white,font=\footnotesize] at (\x,0){$\x$};}
+\end{tikzpicture}
+
+{\small The graph $K_0$. The heavy path is its only spanning path from $1$ to $15$. The dashed edge is used in the second step.}
+\end{center}
+It is the graph of \cite[Figure 4]{bdp}, due to Fleischner \cite{fleischner}, without the edge $1$--$15$. Its red path is its only spanning path from $1$ to $15$. The program \texttt{seed.py} checks this by direct search and again by testing all $2^9$ sets of further edges. Vertices $3,8,13$ have degree four, the terminals $1,15$ have degree two and all others have degree three.
+
+\smallskip
+\noindent\textit{First step.} Splice a fresh copy of $H$ at each of the following pairs in turn.
+\begin{center}\small
+\begin{tabular}{ccl}\toprule
+$x$ & $y$ & Condition in Lemma~\ref{splice}\\\midrule
+$10$ & $1$ & (a), terminal\\
+$6$ & $15$ & (a), terminal\\
+$4$ & $2$ & (b), triangle $2,3,4$\\
+$9$ & $7$ & (b), triangle $7,8,9$\\
+$14$ & $12$ & (b), triangle $12,13,14$\\\bottomrule
+\end{tabular}
+\end{center}
+The five vertices $x$ are different from each other and from the five $y$. An earlier splice does not affect the degree of a later $x$, its edge to $y$ or its triangle. By the lemma the resulting graph $A$ has a unique spanning path from $1$ to $15$. It has $15-5+5n=5n+10$ vertices. Each $y$ has lost one edge and gained two. Hence $1$ and $15$ have degree three, as do $5$ and $11$, which are still joined by an edge outside the path. All other vertices have degree four.
+
+\smallskip
+\noindent\textit{Second step.} Take a second copy $A'$ of $A$ and splice it into $A$ at $x=5$, $y=11$, with $s=1'$, $t=15'$ and $U=\{5',11'\}$. Condition (c) holds because of the edge $5'$--$11'$. The vertices $1',15',5',11'$ each gain an edge and reach degree four, as does $11$. The resulting graph $F$ has $2(5n+10)-1=10n+19$ vertices and a unique spanning path from $1$ to $15$. These two vertices have degree three and all others degree four.
+
+\smallskip
+\noindent\textit{Doubling.} Take two disjoint copies of $F$. Join the two copies of $1$ by an edge and the two copies of $15$ by an edge. The graph is simple and quartic with $20n+38$ vertices. A tour must use both added edges and restricts in each copy to a spanning path between $1$ and $15$. Hence there is exactly one tour, contradicting (\ref{one}).
+\end{proof}
+
+A failure of (\ref{two}) on $N$ vertices gives an $H$ with $n=N-1$ and so a graph with one tour on $20N+18$ vertices. A failure of (\ref{three}) on $N$ vertices has $n=N$ and gives $20N+38$. The argument does not apply when a vertex has no further edge, since $y$ would then need two edges to it. It also gives no information on avoiding two prescribed edges.
+
 \section{Scope and verification}\label{scope}
 For one forbidden edge in the third circuit, the two-edge theorem of \cite{quartic} applies since $n>6$. For a four-circuit star one can take $e$ from the centre to a leaf and merge the two other leaves. This requires the two-ban assertion of Section~\ref{merge} with a potentially long centre. Theorem~\ref{triangle} puts triangles at both ends of $e$ and prescribes where the bans occur. It leaves that star case open. The residual words of Corollary~\ref{straight} and larger values of $q$ also remain open for straightness at unrestricted order.
 
 The rotation proof connects with the separate note \cite{loads}. In any simple graph, a red-independent set $S$ of at least two vertices that dominates the green graph gives a straight tour. Give each nonexempt gap end a single green edge to $S$ and use Lemma~\ref{rotation}. For instance the transversal theorem of Liu, Liu and Ning \cite[Theorem 1.4]{lln} supplies such a set in regular degree $r\ge18$. The closed green neighbourhoods have size $r-1$ and each vertex belongs to at most $r-1$ distinct neighbourhoods. No singleton can dominate its own red neighbours.
 
 \subsection{Evidence and attribution}
-The binary calculation for Lemma~\ref{window} is checked in Lean 4.24.0 with Std. The identification with graph partitions, Lemma~\ref{parity} and the unbounded arguments are written proofs. Theorems and propositions labelled computer-assisted rely on the supplied Python or C++ code. The tests include all simple complements on a fixed tour of orders five through nine, all 540 four-label splices and 1,740 direct choices of bans for the two triangles through order 13. Deleting the final term in the $\beta=1$ list makes 1,616 bad configurations contribute.
+The binary calculation for Lemma~\ref{window} is checked in Lean 4.24.0 with Std. The identification with graph partitions, Lemma~\ref{parity} and the unbounded arguments are written proofs. Theorems and propositions labelled computer-assisted rely on the supplied Python or C++ code. The tests include all simple complements on a fixed tour of orders five through nine, all 540 four-label splices and 1,740 direct choices of bans for the two triangles through order 13. Deleting the final term in the $\beta=1$ list makes 1,616 bad configurations contribute. In version 2, \texttt{sparse.py} checks the 54-vertex example and \texttt{seed.py} the 15-vertex graph. The proof of Theorem~\ref{equivalent} is written.
 
-Mack Grenfell is the named contributor. Earlier AI research, including Claude Opus work, supplied the reductions, gap arguments, half-overlap constructions, six-label analysis and triangle certificates. OpenAI Codex prepared this manuscript, rederived the window test and wrote the accompanying verification programs, including a search independent of the earlier straight-vertex computation. The earlier quartic manuscript supplies the transition method. The finite checks do not constitute full formal verification.
+Mack Grenfell is the named contributor. Earlier AI research, including Claude Opus work, supplied the reductions, gap arguments, half-overlap constructions, six-label analysis and triangle certificates. OpenAI Codex prepared this manuscript, rederived the window test and wrote the accompanying verification programs, including a search independent of the earlier straight-vertex computation. The earlier quartic manuscript supplies the transition method. The two additions in version 2 came from further OpenAI Codex research. Claude Opus rechecked them and prepared their text and programs. The finite checks do not constitute full formal verification.
 
-\begin{thebibliography}{9}
+\begin{thebibliography}{99}
 \small\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{bdp} G.~Brinkmann and M.~De Pauw, Uniquely hamiltonian graphs for many sets of degrees, \emph{Discrete Math. Theor. Comput. Sci.} \textbf{26}:3 (2024), \#7, \href{https://arxiv.org/abs/2304.08946v6}{arXiv:2304.08946v6}.
 \bibitem{cohen} G.~Cohen, A new algebraic technique for polynomial-time computing the number modulo 2 of Hamiltonian decompositions and similar partitions of a graph's edge set, \href{https://arxiv.org/abs/1005.2281}{arXiv:1005.2281}.
+\bibitem{fleischner} H.~Fleischner, Uniquely Hamiltonian graphs of minimum degree 4, \emph{J. Graph Theory} \textbf{75} (2014), 167--177.
 \bibitem{gmz} J.~Goedgebeur, B.~Meersman and C.~T.~Zamfirescu, Graphs with few Hamiltonian cycles, \href{https://arxiv.org/abs/1812.05650v2}{arXiv:1812.05650v2} (2019).
 \bibitem{quartic} M.~Grenfell, Second Hamilton cycles from complementary circuits in quartic graphs, version 2 manuscript, 22 December 2026. \href{https://hexagonmath.org/abs/2612.05620v1}{Earlier version, Hexagon 2612.05620v1}.
 \bibitem{loads} M.~Grenfell, Resampling for second Hamilton cycles in degrees 12, 14 and 16, accompanying note, 22 December 2026.

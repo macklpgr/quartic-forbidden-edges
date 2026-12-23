@@ -22,6 +22,8 @@ for line in Path('SHA256SUMS').read_text().splitlines():
 print('Checksums passed')
 PY
 if [ "$mode" = quick ]; then
+    python3 -B checks/sparse.py
+    python3 -B checks/seed.py
     python3 -B checks/selection.py
     python3 -B checks/loads.py
     exit 0
@@ -30,6 +32,8 @@ lean --version | grep -F 'version 4.24.0,' >/dev/null || { echo 'Lean 4.24.0 req
 run_checks() {
     python3 -B checks/graphs.py
     python3 -B checks/triangles.py
+    python3 -B checks/sparse.py
+    python3 -B checks/seed.py
     python3 -B checks/selection.py
     python3 -B checks/loads.py
     lean -j1 checks/Window.lean

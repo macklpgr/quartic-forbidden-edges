@@ -8,13 +8,21 @@ The arguments assuming a finite computation are identified below. The scripts st
 
 | Location | Evidence | Scope |
 |---|---|---|
+| §1.1, example | [sparse.py](checks/sparse.py) | Complete check of the 54-vertex example, including a search of the whole allowed graph |
 | §§1–3 | [graphs.py](checks/graphs.py) | Direct tour checks, including the digon obstruction, labelled switch and triple constructions |
 | §§4–5 | [Window.lean](checks/Window.lean) | The finite three-vertex test after compressing the unmarked paths |
 | §§6–7 | [graphs.py](checks/graphs.py) | Four-vertex example, six-label row sums and splices |
 | §8, Theorem 10 | [triangles.py](checks/triangles.py), [list 0](checks/beta0.txt), [list 1](checks/beta1.txt) | Exhaustive verification of two parity certificates |
 | §9, Proposition 11 | [overlap.cpp](checks/overlap.cpp) | Complete degree-two chord search for each order from 5 to 18 |
+| §10, Theorem 12 | [seed.py](checks/seed.py) | The unique spanning path in the 15-vertex graph. The equivalence is a written proof |
 
 The proof of transition parity in §4 uses the symplectic argument of the companion’s predecessor, *Second Hamilton cycles from complementary circuits in quartic graphs*, version 2, §2. Its §7 gives the sparse reduction, triple criterion and two residual classes. Here the three-vertex calculation avoids using that manuscript’s general two-mark identity. The six-label argument also derives the decomposition parity it needs, associated with Thomason and described in [Cohen’s paper](https://arxiv.org/abs/1005.2281). [Goedgebeur, Meersman and Zamfirescu, Observation 3.9](https://arxiv.org/abs/1812.05650v2) concerns existence through order 21. The computation here asks for strict half-overlap with every specified tour.
+
+### Additions in version 2
+
+`sparse.py` contains the circuits and the 14 sections as printed. It checks simplicity, degrees, the circuit lengths 5, 5 and 44, the bans and their spacing. The 13-vertex block is tested by direct path search and by all 512 sets of green edges, with the red edges determined by prefix parity. The program then deletes the bans and searches the full 54-vertex graph for tours, without using the block or the cut argument. It finds only the given tour. It also checks the displayed second tour of the quartic graph, and simplicity after closing the sections separately.
+
+`seed.py` tests the 15-vertex graph in the same two ways. Of the 512 chord sets, 18 have the degrees of a path and one is connected. It confirms the neighbours required at each of the six splices. It does not construct the larger graphs.
 
 ### Direct tests
 
@@ -55,4 +63,4 @@ sh check.sh full
 sh build.sh
 ```
 
-The recorded environment used Lean 4.24.0, Python 3.15.2, Apple Clang 17.0.0 in C++17 mode and pdfTeX 1.40.29 from TeX Live 2026. The full test uses only the Python standard library and the checked-in inputs. PDF hashes can depend on the font and TeX distributions.
+The recorded environment for version 1 used Lean 4.24.0, Python 3.15.2, Apple Clang 17.0.0 in C++17 mode and pdfTeX 1.40.29 from TeX Live 2026. For version 2 the two new programs and the earlier Python and C++ checks were run with Python 3.10.9 and Apple Clang. The Lean files are unchanged and were not rerun. The full test uses only the Python standard library and the checked-in inputs. PDF hashes can depend on the font and TeX distributions.

@@ -5,9 +5,9 @@ authors:
   - family-names: Grenfell
     given-names: Mack
     orcid: "https://orcid.org/0009-0009-6690-5121"
-version: "1"
-date-released: "2026-12-22"
-abstract: "Strict half-overlap for specified families of quartic graphs, with an exhaustive calculation through order 18, a three-vertex parity test, a six-label lift and a two-triangle forbidden-edge result. The unrestricted reduction is conditional. Most research, code and writing were AI-generated, including work by Claude Opus and OpenAI Codex. Verification is partial. No human mathematical verification, peer review or priority is claimed."
+version: "2"
+date-released: "2026-12-23"
+abstract: "Strict half-overlap for specified families of quartic graphs, with an exhaustive calculation through order 18, a three-vertex parity test, a six-label lift and a two-triangle forbidden-edge result. A 54-vertex example shows that the sufficient condition in the three-circuit reduction fails in general. An equivalence over all orders with prescribed-vertex and prescribed-edge versions of Sheehan's conjecture uses splices of Brinkmann and De Pauw. Most research, code and writing were AI-generated, including work by Claude Opus and OpenAI Codex. Verification is partial. No human mathematical verification, peer review or priority is claimed."
 preferred-citation:
   type: unpublished
   title: "Forbidden edges and straight vertices in Hamiltonian quartic graphs"
@@ -15,9 +15,9 @@ preferred-citation:
     - family-names: Grenfell
       given-names: Mack
       orcid: "https://orcid.org/0009-0009-6690-5121"
-  version: "1"
+  version: "2"
   year: 2026
-  notes: "Manuscript dated 22 December 2026. Contributor Mack Grenfell. Primarily AI-generated. Partial Lean and computational checks. No human verification, peer review or priority claimed."
+  notes: "Manuscript dated 23 December 2026. Contributor Mack Grenfell. Primarily AI-generated. Partial Lean and computational checks. No human verification, peer review or priority claimed."
 
 repository-code: "https://github.com/macklpgr/quartic-forbidden-edges"
-url: "https://github.com/macklpgr/quartic-forbidden-edges/releases/tag/v1"
+url: "https://github.com/macklpgr/quartic-forbidden-edges/releases/tag/v2"
